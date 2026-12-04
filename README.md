@@ -55,7 +55,9 @@ Set `draft: true` to hide a profile without deleting it.
 
 See [the HeartSpan brand direction and logo concepts](docs/branding/README.md) for site-wide design inspiration. These are exploratory references, not approved production logos.
 
-The current look is interim. Brand colours are the CSS variables at the top of `src/styles/global.css` (`--accent`, `--ink`, `--link`, etc.). The logo mark is the inline SVG in `src/components/Header.astro`; the favicon is `public/favicon.svg`.
+The site's colours and type follow that brand direction: navy (`#102B50`) for text and the footer, crimson (`#AE123D`) for buttons and accents, a deeper teal (`#0F6B79`) for links, coral (`#E65E47`) for small decorative touches only, and warm off-white (`#F8F7F5`) for alternate sections. The typeface is Plus Jakarta Sans, self-hosted via `@fontsource-variable/plus-jakarta-sans` (no Google Fonts request).
+
+All brand values are CSS variables at the top of `src/styles/global.css`, with their contrast ratios noted there; components only use the semantic tokens (`--ink`, `--accent`, `--link`, ...). The logo mark (inline SVG in `src/components/Header.astro`) and `public/favicon.svg` are still the interim versions until a final mark is approved.
 
 ## SEO
 
