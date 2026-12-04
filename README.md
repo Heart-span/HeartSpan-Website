@@ -20,6 +20,7 @@ npm run preview  # serve the built site
 | Domain, phone, fax, email, address, hours, ABN, secure messaging ID | `src/config/site.ts` (`SITE`) |
 | Main menu, footer service and information links | `src/config/site.ts` (`NAV`, `SERVICES`, `INFO_LINKS`) |
 | Page copy (one file per page) | `src/pages/*.astro` |
+| Team profiles (one file per person) | `src/content/team/*.md` |
 | Colours and fonts (interim branding) | `src/styles/global.css` (`:root` variables) |
 | Page shell (head, header, footer) | `src/layouts/BaseLayout.astro`, `src/components/` |
 | SEO meta tags and schema.org structured data | `src/components/SEO.astro` + each page's `schema` |
@@ -37,6 +38,18 @@ Where a contact detail appears in copy, use the component instead of typing it, 
 ```astro
 Call us on <Detail field="phone" /> to book.
 ```
+
+### Team profiles
+
+Profiles show on the About page under "Our team" (grouped into cardiologists, cardiac scientists, sonographers, nursing and practice team), and each person gets their own page at `/team/<name>`. Until anyone is added, the About page shows a "coming soon" line.
+
+To add someone:
+
+1. Copy `src/content/team/_TEMPLATE.md` to e.g. `src/content/team/jane-smith.md` (the file name becomes the web address).
+2. Fill in the details at the top and write the bio underneath.
+3. Optional photo: put it in `src/assets/team/` (square works best) and set `photo:` to `../../assets/team/jane-smith.jpg`. Photos are resized and optimised automatically; without one, the person's initials are shown.
+
+Set `draft: true` to hide a profile without deleting it.
 
 ### Branding
 

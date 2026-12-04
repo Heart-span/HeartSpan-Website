@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/config/site';
+import TeamCard from '@/components/TeamCard.astro';
+import { getTeam, TEAM_GROUPS } from '@/lib/team';
+
+const team = await getTeam();
+const groups = TEAM_GROUPS.map((g) => ({ ...g, people: team.filter((p) => p.data.group === g.key) })).filter((g) => g.people.length > 0);
 
 const schema = [
   {
@@ -57,7 +62,30 @@ const schema = [
     <li><strong>Plain explanations.</strong> We explain findings and options in language that makes sense, for patients and for parents.</li>
     <li><strong>Your doctor stays informed.</strong> Every consultation and test is reported back to the doctor who referred you.</li>
   </ul>
+</section>
+
+<section class="band alt" id="team">
   <h2>Our team</h2>
-  <p>Profiles of our cardiologists, sonographers, cardiac scientists and nurses will be published here.</p>
+  {
+    groups.length === 0 ? (
+      <p>Profiles of our cardiologists, sonographers, cardiac scientists and nurses will be published here.</p>
+    ) : (
+      groups.map((g) => (
+        <>
+          {groups.length > 1 && <h3 class="team-group">{g.heading}</h3>}
+          <div class="grid3">{g.people.map((person) => <TeamCard person={person} />)}</div>
+        </>
+      ))
+    )
+  }
 </section>
 </BaseLayout>
+
+<style>
+  .team-group {
+    margin: 28px 0 12px;
+  }
+  .team-group:first-of-type {
+    margin-top: 0;
+  }
+</style>
