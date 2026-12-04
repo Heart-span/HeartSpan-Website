@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import ContactCTA from '@/components/ContactCTA.astro';
+import { getServices } from '@/lib/services';
+import { SITE } from '@/config/site';
+
+const services = await getServices();
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Cardiology for children and adults</span>
+      <h1>{SITE.tagline}</h1>
+      <p class="lead">
+        Heart SPAN is a cardiology service for patients of every age, from newborns to older
+        adults. Consultations, heart tests and long-term follow-up, all in one place, with one
+        team that knows your history.
+      </p>
+      <div class="button-row">
+        <a class="button" href="/services">Our services</a>
+        <a class="button button--ghost" href="/referrers">Refer a patient</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2>Services</h2>
+      <div class="grid">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Why "SPAN"?</h2>
+      <p>
+        Many heart conditions are lifelong. Too often, care is split between children's and adult
+        services, and patients start again with new doctors, new tests and new records when they
+        turn 18.
+      </p>
+      <p>
+        Heart SPAN brings paediatric and adult cardiology together. Children, teenagers and adults
+        are seen by one service, so care continues smoothly from one stage of life to the next.
+      </p>
+      <p><a href="/about">More about Heart SPAN</a></p>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-6);
+    background: linear-gradient(180deg, var(--color-primary-soft) 0%, var(--color-bg) 100%);
+  }
+  .hero h1 { max-width: 20ch; }
+</style>

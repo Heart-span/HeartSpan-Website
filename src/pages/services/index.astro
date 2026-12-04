@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import ContactCTA from '@/components/ContactCTA.astro';
+import { getServices } from '@/lib/services';
+
+const services = await getServices();
+---
+
+<BaseLayout
+  title="Cardiology services"
+  description="Paediatric and adult cardiology consultations, echocardiography, stress testing, Holter monitoring and pacemaker clinic at Heart SPAN."
+>
+  <section class="section">
+    <div class="container">
+      <h1>Cardiology services</h1>
+      <p class="lead">
+        Consultations and heart tests for babies, children, teenagers and adults. Most tests can be
+        done on the same day as your appointment.
+      </p>
+      <div class="grid" style="margin-top: var(--space-5)">
+        {services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+  <ContactCTA />
+</BaseLayout>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const { phone, fax, email, address, hours } = SITE.contact;
+const hasAddress = Boolean(address.street && address.suburb);
+const hasAnyDetail = Boolean(phone || email || fax || hasAddress || hours);
+---
+
+<BaseLayout
+  title="Contact us"
+  description="Contact Heart SPAN to book a cardiology appointment or heart test for a child or adult."
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Contact us</h1>
+      <p class="lead">
+        To make an appointment you'll need a referral from your GP or specialist. If you already have
+        one, get in touch and we'll arrange a time.
+      </p>
+
+      {
+        hasAnyDetail ? (
+          <dl class="contact-list">
+            {phone && (<><dt>Phone</dt><dd><a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a></dd></>)}
+            {email && (<><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></>)}
+            {fax && (<><dt>Fax</dt><dd>{fax}</dd></>)}
+            {hasAddress && (
+              <>
+                <dt>Address</dt>
+                <dd>{address.street}, {address.suburb} {address.state} {address.postcode}</dd>
+              </>
+            )}
+            {hours && (<><dt>Hours</dt><dd>{hours}</dd></>)}
+          </dl>
+        ) : (
+          <p>Contact details are coming soon.</p>
+        )
+      }
+
+      <h2>What to bring</h2>
+      <ul>
+        <li>Your referral, if it hasn't been sent to us already</li>
+        <li>Your Medicare card and any private health insurance details</li>
+        <li>A list of your current medicines</li>
+        <li>Any previous heart test results</li>
+        <li>Your device ID card, if you have a pacemaker or defibrillator</li>
+      </ul>
+
+      <p class="emergency">
+        <strong>In an emergency, call 000.</strong> Don't use email or this website for urgent
+        medical concerns.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-2) var(--space-4);
+    margin: var(--space-4) 0;
+  }
+  .contact-list dt { font-weight: 600; }
+  .contact-list dd { margin: 0; }
+  .emergency {
+    margin-top: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+</style>

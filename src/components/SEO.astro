@@ -1,0 +1,59 @@
+---
+import { SITE } from '@/config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page (e.g. a service or breadcrumbs). */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description = SITE.description, noindex = false, schema = [] } = Astro.props;
+
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const { address, phone, email } = SITE.contact;
+const hasAddress = Boolean(address.street && address.suburb && address.postcode);
+
+// Organisation-level structured data, included on every page.
+const organisation: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  '@id': `${SITE.url}/#organisation`,
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  medicalSpecialty: ['Cardiovascular', 'Pediatric'],
+  ...(phone ? { telephone: phone } : {}),
+  ...(email ? { email } : {}),
+  ...(hasAddress ? {
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: address.street,
+      addressLocality: address.suburb,
+      addressRegion: address.state,
+      postalCode: address.postcode,
+      addressCountry: address.country,
+    },
+  } : {}),
+};
+
+const jsonLd = [organisation, ...schema];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={SITE.locale.replace('-', '_')} />
+<meta name="twitter:card" content="summary" />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

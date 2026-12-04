@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const { referralEmail, email, fax, phone } = SITE.contact;
+const sendTo = referralEmail || email;
+---
+
+<BaseLayout
+  title="Information for referrers"
+  description="How to refer paediatric and adult patients to Heart SPAN for cardiology consultation, echocardiography, stress testing, Holter monitoring and device checks."
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Information for referrers</h1>
+      <p class="lead">
+        We accept referrals for children and adults from GPs, paediatricians and specialists.
+      </p>
+
+      <h2>How to refer</h2>
+      <p>Please address referrals to Heart SPAN and include:</p>
+      <ul>
+        <li>Patient name, date of birth and contact details</li>
+        <li>Medicare and any private health insurance details</li>
+        <li>Reason for referral and relevant history</li>
+        <li>Current medicines</li>
+        <li>Any recent ECGs, imaging or blood test results</li>
+        <li>For children: parent or guardian contact details</li>
+      </ul>
+
+      {
+        (sendTo || fax) && (
+          <>
+            <h2>Send referrals to</h2>
+            <ul>
+              {sendTo && <li>Email: <a href={`mailto:${sendTo}`}>{sendTo}</a></li>}
+              {fax && <li>Fax: {fax}</li>}
+            </ul>
+          </>
+        )
+      }
+
+      <h2>Investigation-only referrals</h2>
+      <p>
+        You can refer directly for an echocardiogram, stress test, Holter monitor or ambulatory
+        blood pressure monitor without a cardiology consultation. Results are reported by a
+        cardiologist and sent back to you.
+      </p>
+
+      <h2>Urgent referrals</h2>
+      <p>
+        {phone ? (
+          <>For an urgent but non-emergency review, please call us on <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> to discuss.</>
+        ) : (
+          <>For an urgent but non-emergency review, please contact us by phone to discuss.</>
+        )}{' '}
+        Patients with suspected acute coronary syndrome or other emergencies should be directed to
+        the nearest emergency department or call 000.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
