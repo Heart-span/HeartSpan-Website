@@ -53,6 +53,8 @@ Set `draft: true` to hide a profile without deleting it.
 
 ### Branding
 
+See [the HeartSpan brand direction and logo concepts](docs/branding/README.md) for site-wide design inspiration. These are exploratory references, not approved production logos.
+
 The current look is interim. Brand colours are the CSS variables at the top of `src/styles/global.css` (`--accent`, `--ink`, `--link`, etc.). The logo mark is the inline SVG in `src/components/Header.astro`; the favicon is `public/favicon.svg`.
 
 ## SEO

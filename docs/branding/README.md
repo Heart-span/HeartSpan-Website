@@ -1,0 +1,35 @@
+# HeartSpan — brand direction and logo concepts
+
+**Status: exploratory design references, not approved artwork.** These concepts were generated in November 2026 and retained to inform the whole site's visual language. The website remains a service for children, teenagers and adults; do not change the practice name, service scope or subtitle based on the artwork alone.
+
+## Concept A — heart with ECG motif
+
+![Concept A: five-digit hand with ECG heart](concept-ecg.webp)
+
+A direct cardiac diagnostics cue. The ECG treatment is more specialty-specific and risks feeling like a stock medical motif; explore simplification.
+
+## Concept B — interlocking heart
+
+![Concept B: five-digit hand with interlocking heart](concept-interlocking-heart.webp)
+
+Two curved forms creating an open heart. A broader care and connection metaphor, suitable for both adults and children. This is a promising direction to explore, not a selected winner.
+
+Both images are compressed reference previews of the original generated PNGs; not vector masters or production-ready artwork.
+
+## Site-wide direction
+
+- Preserve the central idea: a visibly open span between thumb and index finger, with a stylised heart nestled inside. Keep all five digits anatomically legible; avoid literal handprint textures and generic medical clip art.
+- Brand personality: premium, calm, welcoming, clinically credible across the lifespan. Relate visually to the Australian Paediatric Specialists hand-inspired identity without copying its mark or full rainbow.
+- Proposed colour roles (exploratory, not approved): deep ink navy (#102B50) for headings and strong text; crimson (#AE123D) for restrained accents and primary actions; teal (#147D8D) for supporting accents; warm coral (#E65E47) for selective warmth. Use white and warm off-white (#F8F7F5) for surfaces. Keep orange/purple gradients largely within the mark; avoid rainbow sections and gradient body text. Verify WCAG AA contrast before adopting any combination.
+- Typography: clean humanist or geometric sans-serif, legible at small sizes. Use spacious layouts, clear hierarchy, generous margins and restrained rounded corners. Avoid a childish visual language, especially on adult services pages.
+- Apply a single coherent design system to header, footer, navigation, buttons, cards, service pages, team profiles, referral information and mobile layouts. Use existing CSS variables in `src/styles/global.css`; do not scatter one-off brand colours through components.
+- Keep the existing interim logo and favicon in place until a final mark is approved. Before replacing them, prepare clean SVG, monochrome and small-size variants and test on white/dark surfaces. Review distinctiveness and brand/name approval before publication.
+
+## Implementation entry points
+
+- `src/styles/global.css`: existing brand tokens.
+- `src/components/Header.astro`: interim inline logo.
+- `public/favicon.svg`: interim favicon.
+- `src/layouts/BaseLayout.astro`: shared shell.
+
+References belong under `docs/branding/`, outside Astro's published assets. Do not import these previews into the production site. The next design iteration may explore the colour system and page styling independently of the final mark; preserve content, accessibility, SEO and health-advertising safeguards.
