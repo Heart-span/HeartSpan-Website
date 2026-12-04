@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/paediatric-cardiology#page`,
+    "url": `${SITE.url}/paediatric-cardiology`,
+    "name": "Paediatric cardiologist, Gold Coast | Children's heart specialist | Heart SPAN",
+    "description": "Paediatric cardiology on the Gold Coast for babies, children and teenagers: heart murmurs, palpitations, fainting, chest pain and family history of heart conditions.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Paediatric cardiology",
+        "item": `${SITE.url}/paediatric-cardiology`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Paediatric cardiologist, Gold Coast | Children's heart specialist | Heart SPAN"}
+  description={"Paediatric cardiology on the Gold Coast for babies, children and teenagers: heart murmurs, palpitations, fainting, chest pain and family history of heart conditions."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Paediatric cardiology</nav>
+<section class="hero"><h1>Paediatric cardiology</h1><p class="lede">Heart assessment for babies, children and teenagers. Most children referred to a cardiologist have a healthy heart, and an assessment can give a family that answer quickly. When there is a heart condition, we explain it clearly and plan care that can continue into adulthood.</p></section>
+
+<section class="band">
+  <h2>Common reasons children are referred</h2>
+  <ul class="cols">
+    <li><strong>Heart murmur.</strong> Many murmurs in children are innocent, meaning they're the normal sound of blood flowing through a healthy heart. An assessment, often with an echo, can confirm this.</li>
+    <li><strong>Palpitations</strong> or a racing heartbeat</li>
+    <li><strong>Fainting,</strong> especially during exercise</li>
+    <li><strong>Chest pain</strong> with exercise</li>
+    <li><strong>Family history</strong> of cardiomyopathy, inherited rhythm conditions, or sudden death at a young age</li>
+    <li><strong>An abnormal ECG,</strong> including from sports screening</li>
+    <li><strong>Known congenital heart disease</strong> needing ongoing review</li>
+    <li><strong>Follow-up after Kawasaki disease</strong></li>
+    <li><strong>Heart review before starting some medicines</strong></li>
+  </ul>
+  <h2>What to expect</h2>
+  <p>Appointments for children take longer than for adults. The cardiologist talks with you and your child, examines your child, and usually does an ECG. Many children also have an <a href="/echocardiography">echocardiogram</a> on the same day.</p>
+  <p>Parents and carers are part of every step. We explain findings in plain language, to you and to your child at a level that suits their age.</p>
+  <h2>Helping your child prepare</h2>
+  <ul>
+    <li>Tell your child they'll have stickers put on their chest and a camera that uses jelly on their tummy and chest. None of it hurts.</li>
+    <li>Bring a favourite toy, book or a tablet with a show they like.</li>
+    <li>For babies, a feed during the echo can keep them calm and still.</li>
+    <li>Dress your child in a two-piece outfit.</li>
+  </ul>
+  <h2>Growing up with a heart condition</h2>
+  <p>Children with a heart condition need follow-up as they grow. When they reach their mid-to-late teens, we start planning the move into adult care, and at Heart SPAN that can happen within the same service. Read about <a href="/adult-congenital-heart-disease">adult congenital heart disease</a>.</p>
+</section>
+</BaseLayout>

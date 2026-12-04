@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Detail from '@/components/Detail.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/contact#page`,
+    "url": `${SITE.url}/contact`,
+    "name": "Contact Heart SPAN | Cardiology, Gold Coast",
+    "description": "Contact Heart SPAN cardiology on the Gold Coast. Phone, fax, email, address and opening hours.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": `${SITE.url}/contact`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Contact Heart SPAN | Cardiology, Gold Coast"}
+  description={"Contact Heart SPAN cardiology on the Gold Coast. Phone, fax, email, address and opening hours."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Contact</nav>
+<section class="hero"><h1>Contact us</h1><p class="lede">Call us to book, or ask your doctor to send your referral directly.</p></section>
+
+<section class="band">
+  <dl class="facts">
+    <dt>Phone</dt><dd><Detail field="phone" /></dd>
+    <dt>Fax</dt><dd><Detail field="fax" /></dd>
+    <dt>Email</dt><dd><Detail field="email" /></dd>
+    <dt>Address</dt><dd><Detail field="street" />, <Detail field="suburb" /> QLD <Detail field="postcode" /></dd>
+    <dt>Hours</dt><dd><Detail field="hours" /></dd>
+  </dl>
+  <div class="alert"><strong>In an emergency, call Triple Zero (000).</strong> Don't email or call us about chest pain, severe breathlessness or fainting that's happening now.</div>
+</section>
+</BaseLayout>

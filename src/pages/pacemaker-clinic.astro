@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/pacemaker-clinic#page`,
+    "url": `${SITE.url}/pacemaker-clinic`,
+    "name": "Pacemaker check and ICD clinic, Gold Coast | Heart SPAN",
+    "description": "Pacemaker, ICD, CRT and loop recorder checks on the Gold Coast. In-clinic device checks, remote monitoring, and device management for MRI scans and surgery.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Pacemaker and defibrillator clinic",
+        "item": `${SITE.url}/pacemaker-clinic`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Pacemaker check and ICD clinic, Gold Coast | Heart SPAN"}
+  description={"Pacemaker, ICD, CRT and loop recorder checks on the Gold Coast. In-clinic device checks, remote monitoring, and device management for MRI scans and surgery."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Pacemaker and defibrillator clinic</nav>
+<section class="hero"><h1>Pacemaker and defibrillator clinic</h1><p class="lede">If you have a pacemaker, implantable defibrillator (ICD), cardiac resynchronisation device (CRT) or implantable loop recorder, it needs regular checks to make sure it's working well and set up for you.</p></section>
+
+<section class="band">
+  <h2>What a device check involves</h2>
+  <p>A device specialist places a programming wand over your device, or connects wirelessly, and reads its stored information. The check is painless and usually takes 20 to 30 minutes. We check:</p>
+  <ul>
+    <li>Battery life remaining</li>
+    <li>How the leads (wires) are working</li>
+    <li>Any heart rhythm events the device has recorded</li>
+    <li>For ICDs, whether any therapy or shock has been delivered</li>
+    <li>Whether settings should be adjusted for your activity or symptoms</li>
+  </ul>
+  <p>The findings go to your cardiologist and GP.</p>
+  <h2>How often</h2>
+  <p>Most people have a device check every 6 to 12 months, with extra checks after a new implant, when the battery is nearing replacement, or if you have symptoms. Your cardiologist will advise the right schedule for you.</p>
+  <h2>Remote monitoring</h2>
+  <p>Many devices can send information from home through a bedside monitor or a phone app. Remote monitoring can pick up some problems between visits and may mean fewer trips to the clinic. We can set up remote monitoring and review the transmissions.</p>
+  <h2>MRI scans and surgery</h2>
+  <p>Many modern devices are approved for MRI under specific conditions. The device usually needs to be reprogrammed before the scan and restored afterwards. Surgery, particularly where diathermy is used, may also need the device adjusted. We work with your imaging provider or surgical team to arrange this.</p>
+  <h2>What to bring</h2>
+  <ul>
+    <li>Your device identification card</li>
+    <li>Your referral, if this is your first visit</li>
+    <li>A list of your medicines</li>
+    <li>A note of any symptoms, such as dizziness, fainting, palpitations or a shock</li>
+  </ul>
+  <div class="alert"><strong>If you've had a shock from your ICD</strong> and feel unwell, or you've had more than one shock, call Triple Zero (000). If you've had a single shock and feel well, call us or your cardiologist the same day.</div>
+</section>
+</BaseLayout>

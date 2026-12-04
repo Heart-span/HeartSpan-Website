@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/404#page`,
+    "url": `${SITE.url}/404`,
+    "name": "Page not found | Heart SPAN",
+    "description": "Page not found.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Not found",
+        "item": `${SITE.url}/404`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Page not found | Heart SPAN"}
+  description={"Page not found."}
+  noindex
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Not found</nav>
+<section class="hero"><h1>Page not found</h1><p class="lede">That page doesn't exist. Try our <a href="/services">services</a> or the <a href="/">home page</a>.</p></section>
+</BaseLayout>

@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+import { getTeam, initials } from '@/lib/team';
+
+export async function getStaticPaths() {
+  const team = await getTeam();
+  return team.map((person) => ({ params: { id: person.id }, props: { person } }));
+}
+
+const { person } = Astro.props;
+const { Content } = await render(person);
+const d = person.data;
+const url = `${SITE.url}/team/${person.id}`;
+
+const description = `${d.name}, ${d.role.charAt(0).toLowerCase()}${d.role.slice(1)} at Heart SPAN, cardiology for children and adults on the Gold Coast.`;
+
+const schema = [
+  {
+    '@type': 'MedicalClinic',
+    '@id': `${SITE.url}/#clinic`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+  },
+  {
+    '@type': 'ProfilePage',
+    '@id': `${url}#page`,
+    url,
+    name: `${d.name} | ${SITE.name}`,
+    inLanguage: 'en-AU',
+    isPartOf: { '@id': `${SITE.url}/#clinic` },
+    mainEntity: {
+      '@type': 'Person',
+      name: d.name,
+      jobTitle: d.role,
+      worksFor: { '@id': `${SITE.url}/#clinic` },
+      ...(d.qualifications ? { honorificSuffix: d.qualifications } : {}),
+      ...(d.interests.length ? { knowsAbout: d.interests } : {}),
+      ...(d.languages.length ? { knowsLanguage: d.languages } : {}),
+      ...(d.photo ? { image: new URL(d.photo.src, SITE.url).href } : {}),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE.url}/about` },
+      { '@type': 'ListItem', position: 3, name: d.name, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${d.name}, ${d.role} | Heart SPAN, Gold Coast`} description={description} schema={schema}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <a href="/about">About</a> / {d.name}
+  </nav>
+
+  <section class="hero profile-head">
+    {
+      d.photo ? (
+        <Image class="portrait" src={d.photo} alt={d.photoAlt ?? `Photo of ${d.name}`} width={320} height={320} />
+      ) : (
+        <span class="portrait initials" aria-hidden="true">{initials(d.name)}</span>
+      )
+    }
+    <div>
+      <h1>{d.name}</h1>
+      <p class="lede">{d.role}</p>
+      {d.qualifications && <p class="small">{d.qualifications}</p>}
+    </div>
+  </section>
+
+  <section class="band">
+    <Content />
+
+    {
+      d.interests.length > 0 && (
+        <>
+          <h2>Clinical interests</h2>
+          <ul class="cols">{d.interests.map((i) => <li>{i}</li>)}</ul>
+        </>
+      )
+    }
+
+    {
+      (d.languages.length > 0 || d.ahpra) && (
+        <dl class="facts" style="margin-top:2em">
+          {d.languages.length > 0 && (<><dt>Languages</dt><dd>{d.languages.join(', ')}</dd></>)}
+          {d.ahpra && (
+            <>
+              <dt>Ahpra registration</dt>
+              <dd>
+                {d.ahpra} (<a href="https://www.ahpra.gov.au/Registration/Registers-of-Practitioners.aspx" rel="noopener">check the public register</a>)
+              </dd>
+            </>
+          )}
+        </dl>
+      )
+    }
+
+    <p style="margin-top:2em"><a href="/about#team">Meet the rest of the team</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .profile-head {
+    display: flex;
+    gap: clamp(20px, 4vw, 40px);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .profile-head h1 {
+    margin-bottom: 8px;
+  }
+  .portrait {
+    width: clamp(120px, 22vw, 180px);
+    height: clamp(120px, 22vw, 180px);
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+  .portrait.initials {
+    display: grid;
+    place-items: center;
+    background: var(--alt);
+    color: var(--soft);
+    font-weight: 700;
+    font-size: clamp(36px, 6vw, 52px);
+  }
+</style>

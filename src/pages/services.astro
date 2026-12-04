@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/services#page`,
+    "url": `${SITE.url}/services`,
+    "name": "Cardiology services, Gold Coast | Heart SPAN",
+    "description": "Cardiology consultations, echocardiography, stress testing, Holter and blood pressure monitoring, and a pacemaker and defibrillator clinic on the Gold Coast.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Cardiology services, Gold Coast | Heart SPAN"}
+  description={"Cardiology consultations, echocardiography, stress testing, Holter and blood pressure monitoring, and a pacemaker and defibrillator clinic on the Gold Coast."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Services</nav>
+<section class="hero"><h1>Our services</h1><p class="lede">Consultations and heart tests for children, teenagers and adults. Most tests can be booked on their own with a doctor's referral, or as part of a cardiology consultation.</p></section>
+
+<section class="band">
+  <div class="grid3"><a class="card link" href="/cardiology-consultations"><h3>Cardiology consultations</h3><p>Assessment, diagnosis and an ongoing plan, with a letter to your doctor after every visit.</p><span class="more">Learn more</span></a><a class="card link" href="/echocardiography"><h3>Echocardiography</h3><p>Ultrasound images of the heart's structure, valves and pumping function, for children and adults.</p><span class="more">Learn more</span></a><a class="card link" href="/stress-testing"><h3>Stress testing</h3><p>Exercise ECG and stress echocardiography to see how the heart responds to effort.</p><span class="more">Learn more</span></a><a class="card link" href="/holter-monitoring"><h3>Heart rhythm and blood pressure monitoring</h3><p>Holter, extended and event monitors, and 24-hour ambulatory blood pressure.</p><span class="more">Learn more</span></a><a class="card link" href="/pacemaker-clinic"><h3>Pacemaker and defibrillator clinic</h3><p>Device checks, remote monitoring, and device management around MRI and surgery.</p><span class="more">Learn more</span></a><a class="card link" href="/paediatric-cardiology"><h3>Paediatric cardiology</h3><p>Heart assessment for babies, children and teenagers, with parents part of every step.</p><span class="more">Learn more</span></a><a class="card link" href="/adult-congenital-heart-disease"><h3>Adult congenital heart disease</h3><p>Lifelong care for people born with a heart condition, including the move from children's to adult care.</p><span class="more">Learn more</span></a></div>
+</section>
+<section class="band alt">
+  <h2>Booking a test without a consultation</h2>
+  <p>GPs and specialists can refer for a test only. We perform the test and a cardiologist reports it, and the report goes back to the doctor who requested it. If the result needs a cardiologist's review, we'll let your doctor know.</p>
+  <p><a href="/referrers">How to refer</a></p>
+</section>
+</BaseLayout>

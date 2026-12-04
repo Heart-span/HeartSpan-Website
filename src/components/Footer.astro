@@ -1,0 +1,46 @@
+---
+import Detail from '@/components/Detail.astro';
+import { SITE, SERVICES, INFO_LINKS } from '@/config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>{SITE.name}</h2>
+        <p>Cardiology for children, teenagers and adults on the Gold Coast.</p>
+        <p>
+          <Detail field="street" /><br />
+          <Detail field="suburb" /> {SITE.contact.state} <Detail field="postcode" />
+        </p>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>Phone: <Detail field="phone" /></li>
+          <li>Fax: <Detail field="fax" /></li>
+          <li>Email: <Detail field="email" /></li>
+          <li><Detail field="hours" /></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Information</h2>
+        <ul>{INFO_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <p class="emergency">
+      <strong>In an emergency, call Triple Zero (000).</strong> Information on this site is general
+      and doesn't replace advice from your doctor.
+    </p>
+    <p class="small acknowledgement">
+      Heart SPAN acknowledges the Traditional Custodians of the land on which we work, and pays
+      respect to Elders past and present. &copy; {year} Heart SPAN. ABN <Detail field="abn" />
+    </p>
+  </div>
+</footer>

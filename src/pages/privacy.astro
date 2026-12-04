@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Detail from '@/components/Detail.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/privacy#page`,
+    "url": `${SITE.url}/privacy`,
+    "name": "Privacy | Heart SPAN",
+    "description": "How Heart SPAN collects, uses, stores and protects your personal and health information.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": `${SITE.url}/privacy`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Privacy | Heart SPAN"}
+  description={"How Heart SPAN collects, uses, stores and protects your personal and health information."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Privacy</nav>
+<section class="hero"><h1>Privacy</h1><p class="lede">We collect and handle your personal and health information in line with the Privacy Act 1988 (Cth) and the Australian Privacy Principles.</p></section>
+
+<section class="band">
+  <h2>What we collect</h2>
+  <p>Your contact details, Medicare and health fund details, referral information, medical history, and the results of consultations and tests performed here.</p>
+  <h2>How we use it</h2>
+  <p>To provide your care, communicate with your referring doctor and GP, process Medicare and health fund claims, and meet our legal obligations. We don't sell your information.</p>
+  <h2>Who we share it with</h2>
+  <p>Your referring doctor, your GP, other practitioners involved in your care, Medicare and your health fund, and others only with your consent or where the law requires it.</p>
+  <h2>Access and correction</h2>
+  <p>You can ask to see or correct the information we hold about you. Contact us on <Detail field="phone" /> or <Detail field="email" />.</p>
+  <h2>This website</h2>
+  <p>This website doesn't use cookies to track you or collect personal information.</p>
+  <p class="small">A full privacy policy will be published before the service opens.</p>
+</section>
+</BaseLayout>

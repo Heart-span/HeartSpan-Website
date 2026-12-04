@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/cardiology-consultations#page`,
+    "url": `${SITE.url}/cardiology-consultations`,
+    "name": "Cardiologist, Gold Coast | Cardiology consultations | Heart SPAN",
+    "description": "See a cardiologist on the Gold Coast for chest pain, palpitations, breathlessness, high blood pressure, heart failure, valve disease or pre-surgery assessment.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cardiology consultations",
+        "item": `${SITE.url}/cardiology-consultations`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Cardiologist, Gold Coast | Cardiology consultations | Heart SPAN"}
+  description={"See a cardiologist on the Gold Coast for chest pain, palpitations, breathlessness, high blood pressure, heart failure, valve disease or pre-surgery assessment."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Cardiology consultations</nav>
+<section class="hero"><h1>Cardiology consultations</h1><p class="lede">A cardiologist reviews your history, examines you, and explains what's going on and what happens next. You leave with a plan, and your doctor receives a letter.</p></section>
+
+<section class="band">
+  <h2>Common reasons for referral</h2>
+  <ul class="cols">
+    <li>Chest pain or tightness</li>
+    <li>Palpitations or an irregular heartbeat, including atrial fibrillation</li>
+    <li>Fainting or near-fainting</li>
+    <li>Shortness of breath or reduced exercise tolerance</li>
+    <li>High blood pressure that's hard to control</li>
+    <li>Heart murmur or valve disease</li>
+    <li>Heart failure or a weak heart muscle</li>
+    <li>Assessment before surgery</li>
+    <li>Family history of heart disease or sudden cardiac death</li>
+    <li>An abnormal ECG or test result</li>
+  </ul>
+  <h2>What happens at the appointment</h2>
+  <p>Your first consultation usually takes 30 to 45 minutes. The cardiologist will ask about your symptoms, medical history, medicines and family history, then examine you. An ECG (a recording of the heart's electrical activity) is often done on the day.</p>
+  <p>Depending on what's found, the cardiologist may recommend further tests, such as an <a href="/echocardiography">echocardiogram</a>, a <a href="/stress-testing">stress test</a> or <a href="/holter-monitoring">rhythm monitoring</a>. Many of these can be done at Heart SPAN, often on the same day or soon after.</p>
+  <h2>After your appointment</h2>
+  <p>We write to your referring doctor with the findings and plan. If you need ongoing care, we'll arrange follow-up appointments and keep your GP informed.</p>
+  <h2>What to bring</h2>
+  <ul>
+    <li>Your referral, unless your doctor sent it to us</li>
+    <li>Medicare card, and private health or DVA card if you have one</li>
+    <li>A list of your current medicines and doses</li>
+    <li>Results of previous heart tests, if they weren't done here</li>
+  </ul>
+</section>
+</BaseLayout>

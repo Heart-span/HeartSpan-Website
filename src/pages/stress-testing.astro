@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/stress-testing#page`,
+    "url": `${SITE.url}/stress-testing`,
+    "name": "Exercise stress test and stress echo, Gold Coast | Heart SPAN",
+    "description": "Exercise stress testing and stress echocardiography on the Gold Coast. How the tests work, how long they take, and how to prepare.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Stress testing",
+        "item": `${SITE.url}/stress-testing`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Exercise stress test and stress echo, Gold Coast | Heart SPAN"}
+  description={"Exercise stress testing and stress echocardiography on the Gold Coast. How the tests work, how long they take, and how to prepare."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Stress testing</nav>
+<section class="hero"><h1>Stress testing</h1><p class="lede">A stress test shows how your heart responds to exercise. Some heart problems only appear when the heart is working harder, so a test at rest may not show them.</p></section>
+
+<section class="band">
+  <h2>Exercise stress test</h2>
+  <p>You walk on a treadmill while your heart rhythm (ECG) and blood pressure are recorded. The speed and incline increase every few minutes. The test stops when you reach your target heart rate, feel you can't continue, or the team sees a reason to stop.</p>
+  <h2>Stress echocardiogram</h2>
+  <p>A stress echo combines the exercise test with ultrasound images of the heart, taken at rest and again straight after exercise. Comparing the two shows whether any part of the heart muscle isn't getting enough blood during effort.</p>
+  <h2>Why you might need one</h2>
+  <ul>
+    <li>Chest pain or breathlessness with exertion</li>
+    <li>To check for narrowing of the heart's arteries</li>
+    <li>To guide treatment of known heart disease</li>
+    <li>Palpitations that happen with exercise</li>
+    <li>Assessment before returning to sport or strenuous work</li>
+  </ul>
+  <h2>How long it takes</h2>
+  <p>Allow about 45 minutes for an exercise stress test and about 60 minutes for a stress echo. The exercise itself usually lasts under 15 minutes.</p>
+  <h2>Preparing</h2>
+  <ul>
+    <li>Wear comfortable clothes and shoes you can walk briskly in.</li>
+    <li>Have a light meal no less than two hours before. Avoid caffeine on the day.</li>
+    <li>Bring a list of your medicines. Some heart medicines are paused before a stress test, but only stop a medicine if your doctor or our team has told you to.</li>
+    <li>Tell us if you have joint or mobility problems that make treadmill walking hard.</li>
+  </ul>
+</section>
+</BaseLayout>

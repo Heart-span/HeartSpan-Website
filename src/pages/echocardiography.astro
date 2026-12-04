@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/echocardiography#page`,
+    "url": `${SITE.url}/echocardiography`,
+    "name": "Echocardiogram (heart ultrasound), Gold Coast | Heart SPAN",
+    "description": "Echocardiograms for children and adults on the Gold Coast. An ultrasound of the heart's structure, valves and pumping function. No radiation, no needles.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Echocardiography",
+        "item": `${SITE.url}/echocardiography`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Echocardiogram (heart ultrasound), Gold Coast | Heart SPAN"}
+  description={"Echocardiograms for children and adults on the Gold Coast. An ultrasound of the heart's structure, valves and pumping function. No radiation, no needles."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Echocardiography</nav>
+<section class="hero"><h1>Echocardiography</h1><p class="lede">An echocardiogram, or echo, is an ultrasound of the heart. It shows the size of the heart's chambers, how well it pumps, and how the valves open and close. It uses sound waves, so there's no radiation and no needles.</p></section>
+
+<section class="band">
+  <h2>Why you might need an echo</h2>
+  <ul class="cols">
+    <li>A heart murmur</li>
+    <li>Breathlessness or swelling of the ankles</li>
+    <li>To check heart function, including after a heart attack</li>
+    <li>To assess heart valves</li>
+    <li>High blood pressure</li>
+    <li>Palpitations or an abnormal ECG</li>
+    <li>Family history of a heart muscle condition</li>
+    <li>Follow-up of a congenital heart condition</li>
+  </ul>
+  <h2>What happens</h2>
+  <p>You'll be asked to change into a gown and lie on your left side. A sonographer places a probe with gel on your chest and takes images from a few positions. The scan is painless, though the probe is pressed firmly at times. Most echos take 30 to 45 minutes.</p>
+  <p>A cardiologist reviews the images and sends a report to your doctor.</p>
+  <h2>Preparing</h2>
+  <p>No preparation is needed. Eat, drink and take your medicines as usual. A two-piece outfit makes changing easier.</p>
+  <h2>Echos for children</h2>
+  <p>Children's hearts are smaller and faster, so paediatric echos need different settings and a patient approach. A parent stays with the child throughout. Bringing a favourite toy, a tablet with a show, or a bottle for a baby helps keep them still and settled. Allow extra time for younger children.</p>
+  <p>Read more about <a href="/paediatric-cardiology">paediatric cardiology</a>.</p>
+</section>
+</BaseLayout>

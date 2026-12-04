@@ -1,0 +1,53 @@
+---
+import { SITE } from '@/config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** schema.org nodes for this page's @graph. */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, noindex = false, schema = [] } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(path, SITE.url).href;
+
+// Add whatever contact details have been filled in to the clinic node.
+const c = SITE.contact;
+const contactData: Record<string, unknown> = {
+  ...(c.phone ? { telephone: c.phone } : {}),
+  ...(c.fax ? { faxNumber: c.fax } : {}),
+  ...(c.email ? { email: c.email } : {}),
+  ...(c.street && c.suburb && c.postcode
+    ? {
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: c.street,
+          addressLocality: c.suburb,
+          addressRegion: c.state,
+          postalCode: c.postcode,
+          addressCountry: 'AU',
+        },
+      }
+    : {}),
+};
+const graph = schema.map((node) =>
+  node['@type'] === 'MedicalClinic' ? { ...node, ...contactData } : node,
+);
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={SITE.locale.replace('-', '_')} />
+<meta name="theme-color" content="#16232b" />
+{graph.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

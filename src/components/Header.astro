@@ -1,0 +1,42 @@
+---
+import { NAV } from '@/config/site';
+
+const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+// Service pages sit at the top level, so highlight "Services" for them too.
+const SERVICE_PAGES = [
+  '/cardiology-consultations',
+  '/echocardiography',
+  '/stress-testing',
+  '/holter-monitoring',
+  '/pacemaker-clinic',
+];
+const isActive = (href: string) =>
+  current === href || (href === '/services' && SERVICE_PAGES.includes(current));
+---
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Heart SPAN home">
+      <svg class="mark" viewBox="0 0 40 24" aria-hidden="true">
+        <path d="M2 18 Q20 -6 38 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M8 18h7l2-5 3 9 3-12 2 8h7" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span>Heart <b>SPAN</b></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        {NAV.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </details>
+  </div>
+</header>
