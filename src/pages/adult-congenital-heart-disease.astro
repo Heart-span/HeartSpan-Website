@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/adult-congenital-heart-disease#page`,
+    "url": `${SITE.url}/adult-congenital-heart-disease`,
+    "name": "Adult congenital heart disease clinic, Gold Coast | Heart SPAN",
+    "description": "Lifelong cardiology care for adults born with a heart condition, and planned transition from paediatric to adult care, on the Gold Coast.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Adult congenital heart disease",
+        "item": `${SITE.url}/adult-congenital-heart-disease`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Adult congenital heart disease clinic, Gold Coast | Heart SPAN"}
+  description={"Lifelong cardiology care for adults born with a heart condition, and planned transition from paediatric to adult care, on the Gold Coast."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Adult congenital heart disease</nav>
+<section class="hero"><h1>Adult congenital heart disease</h1><p class="lede">Congenital heart disease is present in about 1 in 100 babies. Most children born with a heart condition now grow into adulthood, and most need cardiology follow-up for life, even after successful surgery in childhood.</p></section>
+
+<section class="band">
+  <h2>Why follow-up continues in adulthood</h2>
+  <p>A heart repaired in childhood can develop new issues years later. These include heart rhythm problems, leaking or narrowed valves, and changes in how well the heart pumps. Regular review can find these early, often before symptoms appear.</p>
+  <p>Adult life also brings questions that weren't relevant in childhood: exercise and sport, work, contraception, pregnancy, and surgery for other reasons. Each can be affected by a heart condition.</p>
+  <h2>Moving from children's to adult care</h2>
+  <p>Transition is the planned move from paediatric to adult care. It usually begins in the mid-to-late teens. Done well, it means:</p>
+  <ul>
+    <li>The young person understands their own heart condition, its name, past operations and medicines</li>
+    <li>They learn to manage their own appointments and prescriptions</li>
+    <li>Their history and records come with them</li>
+    <li>There's no gap in care between the last children's appointment and the first adult one</li>
+  </ul>
+  <p>Young people who lose touch with cardiology during this move can miss problems that regular review would have found. Because Heart SPAN sees children and adults, transition can happen within one service, with records kept together.</p>
+  <h2>Who this is for</h2>
+  <ul>
+    <li>Teenagers with congenital heart disease preparing to move to adult care</li>
+    <li>Adults born with a heart condition, whether or not they've had surgery</li>
+    <li>Adults who haven't seen a cardiologist for their congenital heart condition in some time</li>
+  </ul>
+  <p>If you were born with a heart condition and haven't had a check in years, ask your GP for a referral.</p>
+</section>
+</BaseLayout>

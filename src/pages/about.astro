@@ -1,42 +1,63 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ContactCTA from '@/components/ContactCTA.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/about#page`,
+    "url": `${SITE.url}/about`,
+    "name": "About Heart SPAN | Cardiology across the lifespan, Gold Coast",
+    "description": "Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults, built so heart care can continue from childhood into adult life.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": `${SITE.url}/about`
+      }
+    ]
+  }
+];
 ---
 
 <BaseLayout
-  title="About us"
-  description="Heart SPAN is a cardiology service bringing paediatric and adult heart care together, so patients keep one team from childhood into adulthood."
+  title={"About Heart SPAN | Cardiology across the lifespan, Gold Coast"}
+  description={"Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults, built so heart care can continue from childhood into adult life."}
+  schema={schema}
 >
-  <section class="section">
-    <div class="container prose">
-      <h1>About Heart SPAN</h1>
-      <p class="lead">
-        One cardiology service for every stage of life, from a newborn's first heart check to
-        ongoing care in later years.
-      </p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / About</nav>
+<section class="hero"><h1>About Heart SPAN</h1><p class="lede">Heart SPAN is a cardiology service for every age. The name says what we do: heart care that spans a lifetime, from a child's first assessment to an adult's ongoing care.</p></section>
 
-      <h2>Our approach</h2>
-      <p>
-        Heart conditions don't follow age brackets. A child born with a heart condition becomes a
-        teenager, then an adult, and their care needs to keep up. Heart SPAN brings paediatric and
-        adult cardiology together in one service, so patients and families aren't starting over
-        each time their care changes.
-      </p>
-
-      <h2>What we offer</h2>
-      <ul>
-        <li>Specialist consultations for children and adults</li>
-        <li>Heart tests on site, often on the same day as your appointment</li>
-        <li>Long-term follow-up, including pacemaker and defibrillator checks</li>
-        <li>Clear, timely reports to your GP and referring doctors</li>
-      </ul>
-
-      <h2>Our team</h2>
-      <p>
-        Our team includes cardiologists, cardiac sonographers and cardiac physiologists experienced
-        in caring for both children and adults. Team profiles are coming soon.
-      </p>
-    </div>
-  </section>
-  <ContactCTA />
+<section class="band">
+  <h2>How we work</h2>
+  <ul>
+    <li><strong>One service for children and adults.</strong> Paediatric and adult cardiology in the same practice, so care can continue as patients grow up.</li>
+    <li><strong>Tests and consultations together.</strong> Most heart tests are done on site, and many can be arranged on the day of a consultation.</li>
+    <li><strong>Plain explanations.</strong> We explain findings and options in language that makes sense, for patients and for parents.</li>
+    <li><strong>Your doctor stays informed.</strong> Every consultation and test is reported back to the doctor who referred you.</li>
+  </ul>
+  <h2>Our team</h2>
+  <p>Profiles of our cardiologists, sonographers, cardiac scientists and nurses will be published here.</p>
+</section>
 </BaseLayout>

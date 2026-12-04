@@ -2,58 +2,52 @@
 import { SITE } from '@/config/site';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   noindex?: boolean;
-  /** Extra JSON-LD objects for this page (e.g. a service or breadcrumbs). */
+  /** schema.org nodes for this page's @graph. */
   schema?: Record<string, unknown>[];
 }
 
-const { title, description = SITE.description, noindex = false, schema = [] } = Astro.props;
+const { title, description, noindex = false, schema = [] } = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonical = new URL(path, SITE.url).href;
 
-const { address, phone, email } = SITE.contact;
-const hasAddress = Boolean(address.street && address.suburb && address.postcode);
-
-// Organisation-level structured data, included on every page.
-const organisation: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'MedicalClinic',
-  '@id': `${SITE.url}/#organisation`,
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.description,
-  medicalSpecialty: ['Cardiovascular', 'Pediatric'],
-  ...(phone ? { telephone: phone } : {}),
-  ...(email ? { email } : {}),
-  ...(hasAddress ? {
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: address.street,
-      addressLocality: address.suburb,
-      addressRegion: address.state,
-      postalCode: address.postcode,
-      addressCountry: address.country,
-    },
-  } : {}),
+// Add whatever contact details have been filled in to the clinic node.
+const c = SITE.contact;
+const contactData: Record<string, unknown> = {
+  ...(c.phone ? { telephone: c.phone } : {}),
+  ...(c.fax ? { faxNumber: c.fax } : {}),
+  ...(c.email ? { email: c.email } : {}),
+  ...(c.street && c.suburb && c.postcode
+    ? {
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: c.street,
+          addressLocality: c.suburb,
+          addressRegion: c.state,
+          postalCode: c.postcode,
+          addressCountry: 'AU',
+        },
+      }
+    : {}),
 };
-
-const jsonLd = [organisation, ...schema];
+const graph = schema.map((node) =>
+  node['@type'] === 'MedicalClinic' ? { ...node, ...contactData } : node,
+);
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
-<title>{fullTitle}</title>
+<title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex" />}
-
+<link rel="canonical" href={canonical} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:title" content={fullTitle} />
+<meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content={SITE.locale.replace('-', '_')} />
-<meta name="twitter:card" content="summary" />
-
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<meta name="theme-color" content="#16232b" />
+{graph.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

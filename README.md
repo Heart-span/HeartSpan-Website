@@ -1,6 +1,6 @@
 # Heart SPAN website
 
-Static marketing site for Heart SPAN, a cardiology service for children and adults. Built with [Astro](https://astro.build); the output is plain HTML/CSS and can be hosted anywhere.
+Static website for Heart SPAN, a Gold Coast cardiology service for children, teenagers and adults. Built with [Astro](https://astro.build); the output is plain HTML/CSS and can be hosted anywhere.
 
 ## Quick start
 
@@ -17,43 +17,45 @@ npm run preview  # serve the built site
 
 | What | Where |
 | --- | --- |
-| Site name, domain, phone, email, address, hours | `src/config/site.ts` |
-| Navigation links | `src/config/site.ts` (`NAV`) |
-| Service pages (one Markdown file each) | `src/content/services/*.md` |
-| Colours, fonts, spacing (branding) | `src/styles/global.css` (`:root` tokens) |
-| Page shell (head, header, footer) | `src/layouts/BaseLayout.astro` |
-| SEO meta tags + schema.org structured data | `src/components/SEO.astro` |
-| Standalone pages | `src/pages/*.astro` |
+| Domain, phone, fax, email, address, hours, ABN, secure messaging ID | `src/config/site.ts` (`SITE`) |
+| Main menu, footer service and information links | `src/config/site.ts` (`NAV`, `SERVICES`, `INFO_LINKS`) |
+| Page copy (one file per page) | `src/pages/*.astro` |
+| Colours and fonts (interim branding) | `src/styles/global.css` (`:root` variables) |
+| Page shell (head, header, footer) | `src/layouts/BaseLayout.astro`, `src/components/` |
+| SEO meta tags and schema.org structured data | `src/components/SEO.astro` + each page's `schema` |
+
+### Contact details
+
+Fill in `SITE.contact` and `SITE.abn` in `src/config/site.ts`. Until a detail is filled in, it shows on the site as a highlighted placeholder (e.g. **[Phone]**), so nothing goes live missing without being obvious. Filled-in phone numbers and emails become tap-to-call and mailto links, and are added to the clinic's structured data for Google.
 
 ### Editing copy
 
-- **Services:** edit or add a Markdown file in `src/content/services/`. The file name becomes the URL (`echocardiography.md` → `/services/echocardiography`). Frontmatter fields:
-  - `title`: page heading
-  - `summary`: short description for cards and Google results (max 170 characters)
-  - `audience`: `paediatric`, `adult` or `all-ages`
-  - `order`: sort order on the services list
-  - `draft: true`: hides the page without deleting it
-- **Contact details:** fill in `SITE.contact` in `src/config/site.ts`. Empty fields are hidden automatically, both on the page and in the structured data.
+Each page is an `.astro` file in `src/pages/`. The file name is the URL: `echocardiography.astro` → `/echocardiography`. The part between the `---` lines at the top holds the page's structured data; below that is the page title, the meta description and then the page content as ordinary HTML.
+
+Where a contact detail appears in copy, use the component instead of typing it, so it stays in sync:
+
+```astro
+Call us on <Detail field="phone" /> to book.
+```
 
 ### Branding
 
-Branding is still to come. Every colour and font is a CSS variable in `src/styles/global.css`, so a new palette or typeface is a change in one place. The heart in the header and `public/favicon.svg` are placeholders.
+The current look is interim. Brand colours are the CSS variables at the top of `src/styles/global.css` (`--accent`, `--ink`, `--link`, etc.). The logo mark is the inline SVG in `src/components/Header.astro`; the favicon is `public/favicon.svg`.
 
 ## SEO
 
-Built in from the start:
-
-- `sitemap-index.xml` generated on each build (`@astrojs/sitemap`)
+- `sitemap-index.xml` generated on each build
 - `robots.txt` pointing to the sitemap
 - Canonical URL, meta description and Open Graph tags on every page
-- `MedicalClinic` structured data site-wide; `MedicalWebPage` and breadcrumbs on service pages
-- Clean URLs with no trailing slash (`/services/echocardiography`)
+- schema.org structured data: `MedicalClinic`, `MedicalWebPage` and breadcrumbs, with a `lastReviewed` date per page
+- Clean URLs with no trailing slash (`/echocardiography`)
+- The 404 page is `noindex`; every other page is indexable
 
-**Before launch:** set the real domain in `SITE.url`, then submit `https://<domain>/sitemap-index.xml` in Google Search Console.
+**Before launch:** confirm the domain in `SITE.url`, then submit `https://<domain>/sitemap-index.xml` in Google Search Console.
 
 ### Health advertising rules
 
-Copy on this site counts as advertising a regulated health service under the Health Practitioner Regulation National Law. In short: no patient testimonials, no claims that create unreasonable expectations of benefit, and no misleading comparisons. See [Ahpra's advertising guidance](https://www.ahpra.gov.au/Resources/Advertising-hub.aspx) before publishing new copy.
+Copy on this site counts as advertising a regulated health service under the Health Practitioner Regulation National Law: no patient testimonials, no claims that create unreasonable expectations of benefit, and no misleading comparisons. See [Ahpra's advertising guidance](https://www.ahpra.gov.au/Resources/Advertising-hub.aspx) before publishing new copy.
 
 ## Deployment
 

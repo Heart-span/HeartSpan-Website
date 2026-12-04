@@ -1,62 +1,97 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import ServiceCard from '@/components/ServiceCard.astro';
-import ContactCTA from '@/components/ContactCTA.astro';
-import { getServices } from '@/lib/services';
+import Detail from '@/components/Detail.astro';
 import { SITE } from '@/config/site';
 
-const services = await getServices();
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`,
+    "description": "Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: consultations, echocardiography, stress tests, Holter monitoring and pacemaker checks.",
+    "medicalSpecialty": [
+      "Cardiovascular",
+      "Pediatric"
+    ],
+    "areaServed": {
+      "@type": "Place",
+      "name": "Gold Coast, QLD"
+    },
+    "availableService": [
+      {
+        "@type": "MedicalTest",
+        "name": "Echocardiography",
+        "url": `${SITE.url}/echocardiography`
+      },
+      {
+        "@type": "MedicalTest",
+        "name": "Stress testing",
+        "url": `${SITE.url}/stress-testing`
+      },
+      {
+        "@type": "MedicalTest",
+        "name": "Heart rhythm and blood pressure monitoring",
+        "url": `${SITE.url}/holter-monitoring`
+      },
+      {
+        "@type": "MedicalTherapy",
+        "name": "Pacemaker and defibrillator clinic",
+        "url": `${SITE.url}/pacemaker-clinic`
+      }
+    ]
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/#page`,
+    "url": `${SITE.url}/`,
+    "name": "Heart SPAN | Cardiology for children and adults, Gold Coast",
+    "description": "Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: consultations, echocardiography, stress tests, Holter monitoring and pacemaker checks.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  }
+];
 ---
 
-<BaseLayout>
-  <section class="hero">
-    <div class="container">
-      <span class="eyebrow">Cardiology for children and adults</span>
-      <h1>{SITE.tagline}</h1>
-      <p class="lead">
-        Heart SPAN is a cardiology service for patients of every age, from newborns to older
-        adults. Consultations, heart tests and long-term follow-up, all in one place, with one
-        team that knows your history.
-      </p>
-      <div class="button-row">
-        <a class="button" href="/services">Our services</a>
-        <a class="button button--ghost" href="/referrers">Refer a patient</a>
-      </div>
-    </div>
-  </section>
+<BaseLayout
+  title={"Heart SPAN | Cardiology for children and adults, Gold Coast"}
+  description={"Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: consultations, echocardiography, stress tests, Holter monitoring and pacemaker checks."}
+  bodyClass="home"
+  schema={schema}
+>
+<section class="hero"><h1>Cardiology for every age, from childhood to adulthood</h1><p class="lede">Heart SPAN is a cardiology service for children, teenagers and adults on the Gold Coast. Specialist consultations, heart tests and device checks, with one team that can follow a heart condition from childhood into adult life.</p><p class="cta"><a class="btn" href="/services">Our services</a><a class="btn ghost" href="/referrers">Refer a patient</a></p></section>
 
-  <section class="section section--alt">
-    <div class="container">
-      <h2>Services</h2>
-      <div class="grid">
-        {services.map((service) => <ServiceCard service={service} />)}
-      </div>
-    </div>
-  </section>
+<section class="band">
+  <h2>Who we see</h2>
+  <div class="grid3">
+    <div class="card"><h3>Children and teenagers</h3><p>Heart murmurs, palpitations, fainting, chest pain with exercise, and family history of inherited heart conditions. Parents stay with their child throughout.</p><p><a href="/paediatric-cardiology">Paediatric cardiology</a></p></div>
+    <div class="card"><h3>Adults</h3><p>Chest pain, breathlessness, irregular heartbeat, high blood pressure, heart failure, valve disease, and checks before surgery.</p><p><a href="/cardiology-consultations">Cardiology consultations</a></p></div>
+    <div class="card"><h3>People born with a heart condition</h3><p>Congenital heart disease needs follow-up for life. We plan the move from children's care to adult care, so nothing is lost on the way.</p><p><a href="/adult-congenital-heart-disease">Adult congenital heart disease</a></p></div>
+  </div>
+</section>
 
-  <section class="section">
-    <div class="container prose">
-      <h2>Why "SPAN"?</h2>
-      <p>
-        Many heart conditions are lifelong. Too often, care is split between children's and adult
-        services, and patients start again with new doctors, new tests and new records when they
-        turn 18.
-      </p>
-      <p>
-        Heart SPAN brings paediatric and adult cardiology together. Children, teenagers and adults
-        are seen by one service, so care continues smoothly from one stage of life to the next.
-      </p>
-      <p><a href="/about">More about Heart SPAN</a></p>
-    </div>
-  </section>
+<section class="band alt">
+  <h2>Services</h2>
+  <div class="grid3"><a class="card link" href="/cardiology-consultations"><h3>Cardiology consultations</h3><p>Assessment, diagnosis and an ongoing plan, with a letter to your doctor after every visit.</p><span class="more">Learn more</span></a><a class="card link" href="/echocardiography"><h3>Echocardiography</h3><p>Ultrasound images of the heart's structure, valves and pumping function, for children and adults.</p><span class="more">Learn more</span></a><a class="card link" href="/stress-testing"><h3>Stress testing</h3><p>Exercise ECG and stress echocardiography to see how the heart responds to effort.</p><span class="more">Learn more</span></a><a class="card link" href="/holter-monitoring"><h3>Heart rhythm and blood pressure monitoring</h3><p>Holter, extended and event monitors, and 24-hour ambulatory blood pressure.</p><span class="more">Learn more</span></a><a class="card link" href="/pacemaker-clinic"><h3>Pacemaker and defibrillator clinic</h3><p>Device checks, remote monitoring, and device management around MRI and surgery.</p><span class="more">Learn more</span></a><a class="card link" href="/paediatric-cardiology"><h3>Paediatric cardiology</h3><p>Heart assessment for babies, children and teenagers, with parents part of every step.</p><span class="more">Learn more</span></a><a class="card link" href="/adult-congenital-heart-disease"><h3>Adult congenital heart disease</h3><p>Lifelong care for people born with a heart condition, including the move from children's to adult care.</p><span class="more">Learn more</span></a></div>
+</section>
 
-  <ContactCTA />
+<section class="band">
+  <h2>Why one service for every age</h2>
+  <p>Most heart services are built for either children or adults. A child with a heart condition is usually seen by a paediatric cardiologist, then referred on to an adult service in their late teens, often to new doctors, new records and a new hospital.</p>
+  <p>Heart SPAN brings paediatric and adult cardiology together. A family can bring a child and a grandparent to the same practice, and a teenager with a congenital heart condition can move into adult care with records and history kept together.</p>
+</section>
+
+<section class="band alt">
+  <h2>Your first appointment</h2>
+  <ol class="steps">
+    <li><strong>Get a referral.</strong> Ask your GP or specialist for a referral to Heart SPAN. A valid referral is needed for a Medicare rebate.</li>
+    <li><strong>Book.</strong> Your doctor can send the referral to us directly, or you can call us on <Detail field="phone" /> to book.</li>
+    <li><strong>Bring.</strong> Your referral, Medicare card, a list of your medicines, and any previous heart test results.</li>
+    <li><strong>After your visit.</strong> We send a report to your referring doctor, and to your GP if they're different.</li>
+  </ol>
+  <p><a class="btn" href="/patients">Information for patients</a> <a class="btn ghost" href="/referrers">For referring doctors</a></p>
+</section>
 </BaseLayout>
-
-<style>
-  .hero {
-    padding-block: var(--space-6);
-    background: linear-gradient(180deg, var(--color-primary-soft) 0%, var(--color-bg) 100%);
-  }
-  .hero h1 { max-width: 20ch; }
-</style>

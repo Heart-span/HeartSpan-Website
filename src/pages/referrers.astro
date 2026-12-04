@@ -1,62 +1,78 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Detail from '@/components/Detail.astro';
 import { SITE } from '@/config/site';
 
-const { referralEmail, email, fax, phone } = SITE.contact;
-const sendTo = referralEmail || email;
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/referrers#page`,
+    "url": `${SITE.url}/referrers`,
+    "name": "Refer to Heart SPAN | Cardiology referrals, Gold Coast",
+    "description": "How to refer patients to Heart SPAN for cardiology consultation, echocardiography, stress testing, Holter monitoring or pacemaker checks on the Gold Coast.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "For referring doctors",
+        "item": `${SITE.url}/referrers`
+      }
+    ]
+  }
+];
 ---
 
 <BaseLayout
-  title="Information for referrers"
-  description="How to refer paediatric and adult patients to Heart SPAN for cardiology consultation, echocardiography, stress testing, Holter monitoring and device checks."
+  title={"Refer to Heart SPAN | Cardiology referrals, Gold Coast"}
+  description={"How to refer patients to Heart SPAN for cardiology consultation, echocardiography, stress testing, Holter monitoring or pacemaker checks on the Gold Coast."}
+  schema={schema}
 >
-  <section class="section">
-    <div class="container prose">
-      <h1>Information for referrers</h1>
-      <p class="lead">
-        We accept referrals for children and adults from GPs, paediatricians and specialists.
-      </p>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / For referring doctors</nav>
+<section class="hero"><h1>For referring doctors</h1><p class="lede">Refer for a cardiology consultation, a test only, or a device check. Paediatric and adult patients are seen in the one service.</p></section>
 
-      <h2>How to refer</h2>
-      <p>Please address referrals to Heart SPAN and include:</p>
-      <ul>
-        <li>Patient name, date of birth and contact details</li>
-        <li>Medicare and any private health insurance details</li>
-        <li>Reason for referral and relevant history</li>
-        <li>Current medicines</li>
-        <li>Any recent ECGs, imaging or blood test results</li>
-        <li>For children: parent or guardian contact details</li>
-      </ul>
-
-      {
-        (sendTo || fax) && (
-          <>
-            <h2>Send referrals to</h2>
-            <ul>
-              {sendTo && <li>Email: <a href={`mailto:${sendTo}`}>{sendTo}</a></li>}
-              {fax && <li>Fax: {fax}</li>}
-            </ul>
-          </>
-        )
-      }
-
-      <h2>Investigation-only referrals</h2>
-      <p>
-        You can refer directly for an echocardiogram, stress test, Holter monitor or ambulatory
-        blood pressure monitor without a cardiology consultation. Results are reported by a
-        cardiologist and sent back to you.
-      </p>
-
-      <h2>Urgent referrals</h2>
-      <p>
-        {phone ? (
-          <>For an urgent but non-emergency review, please call us on <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> to discuss.</>
-        ) : (
-          <>For an urgent but non-emergency review, please contact us by phone to discuss.</>
-        )}{' '}
-        Patients with suspected acute coronary syndrome or other emergencies should be directed to
-        the nearest emergency department or call 000.
-      </p>
-    </div>
-  </section>
+<section class="band">
+  <h2>How to refer</h2>
+  <dl class="facts">
+    <dt>Secure messaging</dt><dd><Detail field="secureMessaging" /></dd>
+    <dt>Fax</dt><dd><Detail field="fax" /></dd>
+    <dt>Email</dt><dd><Detail field="email" /></dd>
+    <dt>Phone</dt><dd><Detail field="phone" /></dd>
+  </dl>
+  <p>Address referrals to Heart SPAN, or to a named cardiologist.</p>
+  <h2>What to include</h2>
+  <ul>
+    <li>Reason for referral and the question you'd like answered</li>
+    <li>Relevant history, current medicines and allergies</li>
+    <li>Recent ECGs, blood results and imaging</li>
+    <li>For children: parent or guardian contact details</li>
+    <li>For device patients: device manufacturer and model, if known</li>
+  </ul>
+  <h2>Test-only referrals</h2>
+  <p>You can request an echocardiogram, stress test, Holter or extended monitor, ambulatory blood pressure monitoring, or a device check without a consultation. Tests are reported by a cardiologist and the report is sent to you. If a result needs further review, we'll contact you.</p>
+  <h2>Reports</h2>
+  <p>Consultation letters and test reports are sent to the referring doctor, and to the nominated GP if different.</p>
+  <h2>Urgent advice</h2>
+  <p>To discuss an urgent referral, call <Detail field="phone" /> and ask to speak with the cardiologist.</p>
+  <div class="alert">Patients with suspected acute coronary syndrome, haemodynamic instability or ongoing chest pain should be sent to the nearest emergency department.</div>
+</section>
 </BaseLayout>

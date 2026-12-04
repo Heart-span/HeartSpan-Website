@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/holter-monitoring#page`,
+    "url": `${SITE.url}/holter-monitoring`,
+    "name": "Holter monitor and 24-hour blood pressure monitoring, Gold Coast | Heart SPAN",
+    "description": "Holter monitoring, extended heart rhythm monitors, event recorders and 24-hour ambulatory blood pressure monitoring on the Gold Coast, for children and adults.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Services",
+        "item": `${SITE.url}/services`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Rhythm and blood pressure monitoring",
+        "item": `${SITE.url}/holter-monitoring`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Holter monitor and 24-hour blood pressure monitoring, Gold Coast | Heart SPAN"}
+  description={"Holter monitoring, extended heart rhythm monitors, event recorders and 24-hour ambulatory blood pressure monitoring on the Gold Coast, for children and adults."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services">Services</a> / Rhythm and blood pressure monitoring</nav>
+<section class="hero"><h1>Heart rhythm and blood pressure monitoring</h1><p class="lede">Symptoms like palpitations, dizziness or fainting often come and go, so a single ECG may miss them. A portable monitor records your heart rhythm or blood pressure while you go about your normal day.</p></section>
+
+<section class="band">
+  <h2>Holter monitor</h2>
+  <p>A small recorder attached to stickers on your chest records every heartbeat, usually for 24 or 48 hours. You keep a diary, or press a button, to note any symptoms, so they can be matched to your rhythm at that moment.</p>
+  <h2>Extended monitoring</h2>
+  <p>When symptoms are less frequent, a longer recording gives a better chance of capturing them. Patch monitors can be worn for several days up to two weeks.</p>
+  <h2>Event recorder</h2>
+  <p>For symptoms that happen weeks apart, an event recorder is worn or kept with you and activated when symptoms occur.</p>
+  <h2>24-hour ambulatory blood pressure</h2>
+  <p>A cuff on your arm measures your blood pressure every 20 to 30 minutes through the day and less often overnight. This shows your true average, and whether your blood pressure drops as it should while you sleep. Readings taken at home over 24 hours avoid the rise many people have in a doctor's office.</p>
+  <h2>Having a monitor fitted</h2>
+  <ul>
+    <li>Fitting takes about 15 to 20 minutes.</li>
+    <li>Shower before your appointment. Most monitors can't get wet, and we'll tell you if yours can.</li>
+    <li>Wear a loose top that opens at the front or is easy to pull over.</li>
+    <li>Go about your normal routine, including the activities that usually bring on your symptoms, unless your doctor has advised otherwise.</li>
+    <li>Return the monitor on the day we give you. A cardiologist reviews the recording and reports to your doctor.</li>
+  </ul>
+  <p>We fit monitors for children as well as adults.</p>
+</section>
+</BaseLayout>

@@ -1,74 +1,46 @@
 ---
-import { SITE, NAV } from '@/config/site';
+import Detail from '@/components/Detail.astro';
+import { SITE, SERVICES, INFO_LINKS } from '@/config/site';
 
-const { phone, fax, email, address, hours } = SITE.contact;
-const hasAddress = Boolean(address.street && address.suburb);
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div>
-      <p class="site-footer__name">{SITE.name}</p>
-      <p>{SITE.tagline}</p>
-    </div>
-
-    <nav aria-label="Footer">
-      <ul>
-        {NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </nav>
-
-    <address>
-      {hasAddress && (
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>{SITE.name}</h2>
+        <p>Cardiology for children, teenagers and adults on the Gold Coast.</p>
         <p>
-          {address.street}<br />
-          {address.suburb} {address.state} {address.postcode}
+          <Detail field="street" /><br />
+          <Detail field="suburb" /> {SITE.contact.state} <Detail field="postcode" />
         </p>
-      )}
-      {phone && <p>Phone: <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a></p>}
-      {fax && <p>Fax: {fax}</p>}
-      {email && <p>Email: <a href={`mailto:${email}`}>{email}</a></p>}
-      {hours && <p>{hours}</p>}
-    </address>
-  </div>
-
-  <div class="container site-footer__legal">
-    <p>
-      In a medical emergency, call <a href="tel:000">000</a>. This website provides general
-      information only and is not a substitute for advice from your own doctor.
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>Phone: <Detail field="phone" /></li>
+          <li>Fax: <Detail field="fax" /></li>
+          <li>Email: <Detail field="email" /></li>
+          <li><Detail field="hours" /></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{SERVICES.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Information</h2>
+        <ul>{INFO_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <p class="emergency">
+      <strong>In an emergency, call Triple Zero (000).</strong> Information on this site is general
+      and doesn't replace advice from your doctor.
     </p>
-    <p>© {year} {SITE.name}</p>
+    <p class="small acknowledgement">
+      Heart SPAN acknowledges the Traditional Custodians of the land on which we work, and pays
+      respect to Elders past and present. &copy; {year} Heart SPAN. ABN <Detail field="abn" />
+    </p>
   </div>
 </footer>
-
-<style>
-  .site-footer {
-    margin-top: var(--space-6);
-    background: var(--color-text);
-    color: #e6eaee;
-    padding-block: var(--space-5) var(--space-4);
-    font-size: var(--text-sm);
-  }
-  .site-footer a { color: #ffffff; }
-  .site-footer__grid {
-    display: grid;
-    gap: var(--space-4);
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  }
-  .site-footer__name {
-    font-weight: 700;
-    font-size: var(--text-lg);
-    color: #ffffff;
-    margin-bottom: var(--space-1);
-  }
-  .site-footer ul { list-style: none; padding: 0; }
-  .site-footer li { margin-bottom: var(--space-2); }
-  address { font-style: normal; }
-  .site-footer__legal {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    margin-top: var(--space-4);
-    padding-top: var(--space-3);
-    color: #b9c2cc;
-  }
-</style>

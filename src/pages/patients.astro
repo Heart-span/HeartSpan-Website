@@ -1,0 +1,134 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "Heart SPAN",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/patients#page`,
+    "url": `${SITE.url}/patients`,
+    "name": "Patient information | Heart SPAN, Gold Coast",
+    "description": "Referrals, fees and Medicare, what to bring, and preparing for heart tests at Heart SPAN on the Gold Coast.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-02"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": `${SITE.url}/`
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Patients",
+        "item": `${SITE.url}/patients`
+      }
+    ]
+  },
+  {
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need a referral?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A referral from your GP or another specialist is needed to claim a Medicare rebate. A GP referral is usually valid for 12 months and a referral from another specialist for 3 months, unless your doctor writes otherwise."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much will it cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Fees depend on the consultation or test. Ask us for a fee estimate when you book, including any Medicare rebate and your expected out-of-pocket cost."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you see children?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We see babies, children and teenagers as well as adults, and a parent or carer stays with a child throughout."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I have tests on the same day as my consultation?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often, yes. Let us know when you book and we'll try to arrange tests around your consultation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to stop my medicines before a test?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For most tests, no. Some heart medicines are paused before a stress test. Only stop a medicine if your doctor or our team has told you to."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can someone come with me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You're welcome to bring a family member or support person."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my GP get the results?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We send a report to the doctor who referred you, and to your GP if they're different."
+        }
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={"Patient information | Heart SPAN, Gold Coast"}
+  description={"Referrals, fees and Medicare, what to bring, and preparing for heart tests at Heart SPAN on the Gold Coast."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Patients</nav>
+<section class="hero"><h1>Information for patients</h1><p class="lede">What you need to know before your appointment, from referrals and fees to preparing for your test.</p></section>
+
+<section class="band">
+  <h2>Before your appointment</h2>
+  <ul>
+    <li>Your referral, unless your doctor sent it to us</li>
+    <li>Medicare card, and private health or DVA card if you have one</li>
+    <li>A list of your medicines and doses</li>
+    <li>Previous heart test results, if done elsewhere</li>
+    <li>Your device ID card, if you have a pacemaker or defibrillator</li>
+  </ul>
+  <h2>Preparing for your test</h2>
+  <ul>
+    <li><a href="/echocardiography">Echocardiogram</a>: no preparation needed</li>
+    <li><a href="/stress-testing">Stress test</a>: comfortable shoes, light meal two hours before, no caffeine on the day</li>
+    <li><a href="/holter-monitoring">Holter or blood pressure monitor</a>: shower beforehand, wear a loose top</li>
+    <li><a href="/pacemaker-clinic">Device check</a>: bring your device ID card</li>
+  </ul>
+</section>
+<section class="band alt">
+  <h2>Common questions</h2>
+  <details class="faq"><summary>Do I need a referral?</summary><p>A referral from your GP or another specialist is needed to claim a Medicare rebate. A GP referral is usually valid for 12 months and a referral from another specialist for 3 months, unless your doctor writes otherwise.</p></details><details class="faq"><summary>How much will it cost?</summary><p>Fees depend on the consultation or test. Ask us for a fee estimate when you book, including any Medicare rebate and your expected out-of-pocket cost.</p></details><details class="faq"><summary>Do you see children?</summary><p>Yes. We see babies, children and teenagers as well as adults, and a parent or carer stays with a child throughout.</p></details><details class="faq"><summary>Can I have tests on the same day as my consultation?</summary><p>Often, yes. Let us know when you book and we&#x27;ll try to arrange tests around your consultation.</p></details><details class="faq"><summary>Do I need to stop my medicines before a test?</summary><p>For most tests, no. Some heart medicines are paused before a stress test. Only stop a medicine if your doctor or our team has told you to.</p></details><details class="faq"><summary>Can someone come with me?</summary><p>Yes. You&#x27;re welcome to bring a family member or support person.</p></details><details class="faq"><summary>Will my GP get the results?</summary><p>Yes. We send a report to the doctor who referred you, and to your GP if they&#x27;re different.</p></details>
+</section>
+</BaseLayout>
