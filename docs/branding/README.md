@@ -6,15 +6,19 @@
 
 ![Concept A: five-digit hand with ECG heart](concept-ecg.webp)
 
+Full size: [concept-ecg-full.png](concept-ecg-full.png)
+
 A direct cardiac diagnostics cue. The ECG treatment is more specialty-specific and risks feeling like a stock medical motif; explore simplification.
 
 ## Concept B — interlocking heart
 
 ![Concept B: five-digit hand with interlocking heart](concept-interlocking-heart.webp)
 
+Full size: [concept-interlocking-heart-full.png](concept-interlocking-heart-full.png)
+
 Two curved forms creating an open heart. A broader care and connection metaphor, suitable for both adults and children. This is a promising direction to explore, not a selected winner.
 
-Both images are compressed reference previews of the original generated PNGs; not vector masters or production-ready artwork.
+The `.webp` files are compressed previews; the `-full.png` files are the original generated images (2172 × 724). Neither is a vector master or production-ready artwork: use the full-size PNGs as the reference when redrawing a final mark in vector.
 
 ## Site-wide direction
 
