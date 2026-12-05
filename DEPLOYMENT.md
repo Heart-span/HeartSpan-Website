@@ -15,6 +15,8 @@ data, and fails on missing local targets or insecure HTTP links. Do not add a
 custom domain to GitHub Pages. Noindex is not access control: this is a public
 review site. Never include patient data, secrets or confidential business details.
 
+The homepage review artifact also displays the existing interlocking-heart logo concept at a prominent size. This is exploratory artwork only; the production header and favicon remain unchanged. It is removed automatically with the temporary preview script at cutover.
+
 After each deployment check the Actions result, HTTPS, navigation, images and
 the robots meta tag on representative deployed pages. Do not submit the preview
 to search engines. Do not block crawlers from reading the noindex directive.
