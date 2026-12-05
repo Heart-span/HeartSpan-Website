@@ -81,3 +81,10 @@ The build output in `dist/` is fully static. For Cloudflare Pages (or Vercel or 
 - Build command: `npm run build`
 - Output directory: `dist`
 - Environment variable: `NODE_VERSION=22`
+
+### Temporary review site
+
+The GitHub Pages workflow publishes a separate non-indexable review build at
+https://heart-span.github.io/HeartSpan-Website/ (once deployment succeeds).
+The production build remains unchanged. See [DEPLOYMENT.md](DEPLOYMENT.md) for
+the launch gate and mandatory removal of the temporary preview infrastructure.
