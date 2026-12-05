@@ -2,6 +2,7 @@
 """Prepare and validate the public, non-indexable GitHub Pages review artifact."""
 from pathlib import Path
 import re
+import shutil
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
 
@@ -114,6 +115,19 @@ def main():
     # robots.txt is not authoritative for the shared github.io origin.
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
     (ROOT / ".nojekyll").touch()
+    # Temporary brand review: display the unmodified interlocking-heart concept
+    # in the homepage hero only. Never copy exploratory artwork to dist/.
+    logo = ROOT / "brand-review" / "interlocking-heart.png"
+    logo.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile("docs/branding/concept-interlocking-heart-full.png", logo)
+    logo_markup = (
+        '<figure style="width:100%;max-width:560px;margin:0 0 28px;'
+        'padding:clamp(8px,2vw,18px);background:#fff;border-radius:12px">'
+        '<img src="/brand-review/interlocking-heart.png" '
+        'alt="HeartSpan Cardiac Diagnostics — hand and interlocking heart logo concept" '
+        'width="2172" height="724" style="display:block;width:100%;height:auto">'
+        '</figure>'
+    )
     pages = sorted(ROOT.rglob("*.html"))
     for page in pages:
         html = page.read_text(encoding="utf-8")
@@ -126,6 +140,13 @@ def main():
         html, count = re.subn(r"<body\b[^>]*>", lambda m: m[0] + BANNER, html, count=1, flags=re.I)
         if count != 1:
             raise SystemExit(f"No body in {page}")
+        if page == ROOT / "index.html":
+            html, count = re.subn(
+                r'<section\b[^>]*\bclass=["\'][^"\']*\bhero\b[^"\']*["\'][^>]*>',
+                lambda m: m[0] + logo_markup, html, count=1, flags=re.I,
+            )
+            if count != 1:
+                raise SystemExit("Homepage hero not found for temporary logo review")
         html = ATTR.sub(replace_attr, html)
         page.write_text(html, encoding="utf-8")
     errors = []
