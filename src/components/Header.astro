@@ -1,5 +1,7 @@
 ---
-import { NAV } from '@/config/site';
+import { Image } from 'astro:assets';
+import { NAV, SITE } from '@/config/site';
+import logo from '@/assets/brand/heartspan-logo.png';
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 // Service pages sit at the top level, so highlight "Services" for them too.
@@ -16,12 +18,15 @@ const isActive = (href: string) =>
 
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Heart SPAN home">
-      <svg class="mark" viewBox="0 0 40 24" aria-hidden="true">
-        <path d="M2 18 Q20 -6 38 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
-        <path d="M8 18h7l2-5 3 9 3-12 2 8h7" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-      </svg>
-      <span>Heart <b>SPAN</b></span>
+    <a class="brand" href="/">
+      <Image
+        src={logo}
+        alt={`${SITE.name} home`}
+        height={48}
+        densities={[1, 2, 3]}
+        loading="eager"
+        fetchpriority="high"
+      />
     </a>
     <nav class="main" aria-label="Main">
       <ul>
