@@ -96,6 +96,7 @@ export const SERVICES = [
 
 export const INFO_LINKS = [
   { label: 'Patients', href: '/patients' },
+  { label: 'Forms', href: '/forms' },
   { label: 'For referring doctors', href: '/referrers' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },

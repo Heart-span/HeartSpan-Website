@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+
+// PDFs live in public/downloads/. Regenerate them with scripts/render_forms.py
+// (see docs/forms/README.md) and update the sizes here if they change.
+const patientForms = [
+  {
+    title: 'Holter information for parents and carers',
+    desc: "What to expect when your child has a Holter monitor, and how to look after it at home.",
+    file: '/downloads/heartspan-holter-info-children.pdf',
+    meta: 'PDF, 2 pages, 228 KB',
+  },
+  {
+    title: 'Holter information for adolescents and adults',
+    desc: 'How to prepare, what happens at the fitting, and what to do during and after the recording.',
+    file: '/downloads/heartspan-holter-info-adults.pdf',
+    meta: 'PDF, 2 pages, 175 KB',
+  },
+  {
+    title: 'Activity and symptom diary',
+    desc: 'Keep this with you while you wear the monitor, and bring it back when you return it.',
+    file: '/downloads/heartspan-holter-diary.pdf',
+    meta: 'PDF, 2 pages, 186 KB',
+  },
+  {
+    title: 'Consent for Holter monitoring',
+    desc: 'Signed by the patient, or by a parent or guardian for children, before the monitor is fitted.',
+    file: '/downloads/heartspan-holter-consent.pdf',
+    meta: 'PDF, 1 page, 148 KB',
+  },
+];
+
+const clinicForms = [
+  {
+    title: 'Your monitoring details',
+    desc: 'Completed at the fitting: recorder type, recording and return times, and care instructions.',
+    file: '/downloads/heartspan-holter-monitoring-details.pdf',
+    meta: 'PDF, 1 page, 144 KB',
+  },
+  {
+    title: 'Holter fitting and return checklist',
+    desc: 'For clinical staff: fitting, patient education, return and reporting.',
+    file: '/downloads/heartspan-holter-staff-checklist.pdf',
+    meta: 'PDF, 1 page, 128 KB',
+  },
+];
+
+const schema = [
+  {
+    "@type": "MedicalClinic",
+    "@id": `${SITE.url}/#clinic`,
+    "name": "HeartSpan",
+    "url": `${SITE.url}/`
+  },
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${SITE.url}/forms#page`,
+    "url": `${SITE.url}/forms`,
+    "name": "Forms and patient information | HeartSpan, Gold Coast",
+    "description": "Download HeartSpan's Holter monitor information sheets, symptom diary and consent form.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@id": `${SITE.url}/#clinic`
+    },
+    "lastReviewed": "2026-12-15"
+  },
+  {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE.url}/` },
+      { "@type": "ListItem", "position": 2, "name": "Patients", "item": `${SITE.url}/patients` },
+      { "@type": "ListItem", "position": 3, "name": "Forms and patient information", "item": `${SITE.url}/forms` }
+    ]
+  }
+];
+---
+<BaseLayout
+  title={"Forms and patient information | HeartSpan, Gold Coast"}
+  description={"Download HeartSpan's Holter monitor information sheets, symptom diary and consent form."}
+  schema={schema}
+>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/patients">Patients</a> / Forms</nav>
+<section class="hero"><h1>Forms and patient information</h1><p class="lede">Information sheets and forms to read or print before your appointment. Each prints on A4 paper.</p></section>
+<section class="band">
+  <h2>Holter monitoring</h2>
+  <div class="grid3">
+    {patientForms.map((f) => (
+      <a class="card link" href={f.file} download>
+        <strong>{f.title}</strong>
+        <p>{f.desc}</p>
+        <span class="more">Download ({f.meta})</span>
+      </a>
+    ))}
+  </div>
+  <p>We'll give you printed copies at your fitting, so you don't need to bring your own. Read about <a href="/holter-monitoring">Holter and event monitoring</a>.</p>
+</section>
+<section class="band alt">
+  <h2>For clinic use</h2>
+  <div class="grid3">
+    {clinicForms.map((f) => (
+      <a class="card link" href={f.file} download>
+        <strong>{f.title}</strong>
+        <p>{f.desc}</p>
+        <span class="more">Download ({f.meta})</span>
+      </a>
+    ))}
+  </div>
+</section>
+</BaseLayout>
