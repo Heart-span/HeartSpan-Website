@@ -1,6 +1,6 @@
 ---
 import Detail from '@/components/Detail.astro';
-import { SITE, SERVICES, INFO_LINKS } from '@/config/site';
+import { SITE, SERVICES, INFO_LINKS, showDetail } from '@/config/site';
 
 const year = new Date().getFullYear();
 ---
@@ -39,8 +39,8 @@ const year = new Date().getFullYear();
       and doesn't replace advice from your doctor.
     </p>
     <p class="small acknowledgement">
-      Heart SPAN acknowledges the Traditional Custodians of the land on which we work, and pays
-      respect to Elders past and present. &copy; {year} Heart SPAN. ABN <Detail field="abn" />
+      HeartSpan acknowledges the Traditional Custodians of the land on which we work, and pays
+      respect to Elders past and present. &copy; {year} HeartSpan.{showDetail('abn') && <> ABN <Detail field="abn" /></>}
     </p>
   </div>
 </footer>

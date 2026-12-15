@@ -15,7 +15,7 @@ const { Content } = await render(person);
 const d = person.data;
 const url = `${SITE.url}/team/${person.id}`;
 
-const description = `${d.name}, ${d.role.charAt(0).toLowerCase()}${d.role.slice(1)} at Heart SPAN, cardiology for children and adults on the Gold Coast.`;
+const description = `${d.name}, ${d.role.charAt(0).toLowerCase()}${d.role.slice(1)} at HeartSpan, cardiology for children and adults on the Gold Coast.`;
 
 const schema = [
   {
@@ -53,7 +53,7 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={`${d.name}, ${d.role} | Heart SPAN, Gold Coast`} description={description} schema={schema}>
+<BaseLayout title={`${d.name}, ${d.role} | HeartSpan, Gold Coast`} description={description} schema={schema}>
   <nav class="crumbs" aria-label="Breadcrumb">
     <a href="/">Home</a> / <a href="/about">About</a> / {d.name}
   </nav>

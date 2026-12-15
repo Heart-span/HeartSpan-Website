@@ -22,15 +22,17 @@ to search engines. Do not block crawlers from reading the noindex directive.
 ## Permanent deployment — launch blocked until approved by the owners
 
 Use the independent Heart Span Cloudflare account and the organisation-owned
-GitHub repository. VentraIP remains registrar. Confirm the final hostname with
-both owners; the current SITE.url is provisional. Preserve existing mail and
+GitHub repository. VentraIP remains registrar. The production hostname is heartspan.com.au (see checklist). Preserve existing mail and
 other DNS records before changing nameservers. No production deployment with
 placeholder clinical or contact details. For any temporary Cloudflare review
 deployment enforce access control or noindex separately before exposing it.
 
 ### Mandatory handover checklist
 
-- [ ] Confirm canonical production hostname, URL format and clinical/contact details.
+- [x] Confirm canonical production hostname, URL format and clinical/contact details.
+      Decided 15 Dec 2026: canonical `https://heartspan.com.au` (no www; www redirects to it),
+      clean URLs without trailing slash. Contact details: Australian Paediatric Specialists
+      rooms and reception (APS agreed). ABN to be added when issued; it's hidden until then.
 - [ ] Preserve existing DNS including MX, SPF, DKIM, DMARC; plan DNSSEC transition.
 - [ ] Connect Cloudflare to GitHub; use normal Astro build, Node 22 (22.23+),
       output dist. Do NOT use the GitHub preview config or dist-preview.

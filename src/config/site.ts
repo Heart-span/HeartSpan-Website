@@ -3,7 +3,8 @@
  *
  * Contact details left as empty strings show on the site as a highlighted
  * placeholder (e.g. "[Phone]") until they're filled in, so nothing is
- * silently missing. Fill them in here and every page updates.
+ * silently missing. The exceptions are OPTIONAL_DETAILS below, which are
+ * simply hidden while empty. Fill them in here and every page updates.
  */
 export interface SiteConfig {
   name: string;
@@ -27,24 +28,23 @@ export interface SiteConfig {
 }
 
 export const SITE: SiteConfig = {
-  name: 'Heart SPAN',
-  // TODO: confirm the production domain before launch.
-  url: 'https://www.heartspan.com.au',
+  name: 'HeartSpan',
+  url: 'https://heartspan.com.au',
   description:
-    'Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring.',
+    'HeartSpan is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring.',
   locale: 'en-AU',
   areaServed: 'Gold Coast, QLD',
 
   contact: {
-    phone: '',
-    fax: '',
-    email: '',
+    phone: '(07) 5539 4961',
+    fax: '(07) 5527 8438',
+    email: 'admin@auspaeds.com.au',
     secureMessaging: '',
-    street: '',
-    suburb: '',
+    street: 'Pacific Private Clinic, Suite 1, Level 6, 123 Nerang Street',
+    suburb: 'Southport',
     state: 'QLD',
-    postcode: '',
-    hours: '',
+    postcode: '4215',
+    hours: 'Monday to Friday, 8am to 5pm',
   },
   abn: '',
 };
@@ -63,6 +63,18 @@ export const PLACEHOLDERS = {
 } as const;
 
 export type DetailField = keyof typeof PLACEHOLDERS;
+
+/** Details that are hidden, with their label, rather than shown as a placeholder while empty. */
+export const OPTIONAL_DETAILS: DetailField[] = ['abn', 'secureMessaging'];
+
+export function detailValue(field: DetailField): string {
+  return field === 'abn' ? SITE.abn : SITE.contact[field];
+}
+
+/** True when a detail should be shown: it has a value, or it's required (so shows a placeholder). */
+export function showDetail(field: DetailField): boolean {
+  return Boolean(detailValue(field)) || !OPTIONAL_DETAILS.includes(field);
+}
 
 export const NAV = [
   { label: 'Services', href: '/services' },
