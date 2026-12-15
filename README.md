@@ -57,7 +57,14 @@ See [the HeartSpan brand direction and logo concepts](docs/branding/README.md) f
 
 The site's colours and type follow that brand direction: navy (`#102B50`) for text and the footer, crimson (`#AE123D`) for buttons and accents, a deeper teal (`#0F6B79`) for links, coral (`#E65E47`) for small decorative touches only, and warm off-white (`#F8F7F5`) for alternate sections. The typeface is Plus Jakarta Sans, self-hosted via `@fontsource-variable/plus-jakarta-sans` (no Google Fonts request).
 
-All brand values are CSS variables at the top of `src/styles/global.css`, with their contrast ratios noted there; components only use the semantic tokens (`--ink`, `--accent`, `--link`, ...). The logo mark (inline SVG in `src/components/Header.astro`) and `public/favicon.svg` are still the interim versions until a final mark is approved.
+All brand values are CSS variables at the top of `src/styles/global.css`, with their contrast ratios noted there; components only use the semantic tokens (`--ink`, `--accent`, `--link`, ...). The logo is the interlocking-heart HeartSpan mark (without the "Cardiac Diagnostics" line). Files:
+
+- `src/assets/brand/heartspan-logo.png`: transparent master used in the header (resized and converted to WebP at build time)
+- `public/logo.png`: logo referenced in structured data for Google
+- `public/og-image.png`: 1200 × 630 image shown when a page is shared on social media or in messages
+- `public/favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: browser and home-screen icons made from the hand mark
+
+These are made from the generated artwork, which only exists as a raster image. A vector (SVG) redraw is still worth doing before print or signage.
 
 ## SEO
 
