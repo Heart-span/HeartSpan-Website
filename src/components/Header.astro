@@ -8,9 +8,7 @@ const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || 
 const SERVICE_PAGES = [
   '/cardiology-consultations',
   '/echocardiography',
-  '/stress-testing',
   '/holter-monitoring',
-  '/pacemaker-clinic',
 ];
 const isActive = (href: string) =>
   current === href || (href === '/services' && SERVICE_PAGES.includes(current));
