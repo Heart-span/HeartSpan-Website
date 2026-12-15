@@ -79,7 +79,6 @@ export function showDetail(field: DetailField): boolean {
 export const NAV = [
   { label: 'Services', href: '/services' },
   { label: 'Children', href: '/paediatric-cardiology' },
-  { label: 'Adult congenital', href: '/adult-congenital-heart-disease' },
   { label: 'For doctors', href: '/referrers' },
   { label: 'Patients', href: '/patients' },
   { label: 'About', href: '/about' },
@@ -91,7 +90,6 @@ export const SERVICES = [
   { label: 'Echocardiography', href: '/echocardiography' },
   { label: 'Holter and event monitoring', href: '/holter-monitoring' },
   { label: 'Paediatric cardiology', href: '/paediatric-cardiology' },
-  { label: 'Adult congenital heart disease', href: '/adult-congenital-heart-disease' },
 ] as const;
 
 export const INFO_LINKS = [
