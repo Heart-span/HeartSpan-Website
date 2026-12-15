@@ -25,7 +25,6 @@ SHEETS = {
     "heartspan-holter-diary.pdf": ("HeartSpan Holter activity and symptom diary", ["Diary-1", "Diary-2"]),
     "heartspan-holter-monitoring-details.pdf": ("HeartSpan Holter monitoring details", ["Details"]),
     "heartspan-holter-consent.pdf": ("HeartSpan consent for Holter monitoring", ["Consent"]),
-    "heartspan-holter-staff-checklist.pdf": ("HeartSpan Holter fitting and return checklist", ["Staff"]),
 }
 BLOBS = {
     "/_blob/a7f5e7ec487d1eeefa9b5c4e209fdbaa": logo.as_uri(),

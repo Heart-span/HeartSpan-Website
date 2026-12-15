@@ -9,7 +9,7 @@ const schema = [
     "@id": `${SITE.url}/#clinic`,
     "name": "HeartSpan",
     "url": `${SITE.url}/`,
-    "description": "HeartSpan is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring.",
+    "description": "HeartSpan is a Gold Coast paediatric cardiology service for babies, children and teenagers, with Holter and event monitoring for all ages.",
     "medicalSpecialty": [
       "Cardiovascular",
       "Pediatric"
@@ -21,11 +21,6 @@ const schema = [
     "availableService": [
       {
         "@type": "MedicalTest",
-        "name": "Echocardiography",
-        "url": `${SITE.url}/echocardiography`
-      },
-      {
-        "@type": "MedicalTest",
         "name": "Holter and event monitoring",
         "url": `${SITE.url}/holter-monitoring`
       }
@@ -35,8 +30,8 @@ const schema = [
     "@type": "MedicalWebPage",
     "@id": `${SITE.url}/#page`,
     "url": `${SITE.url}/`,
-    "name": "HeartSpan | Cardiology for children and adults, Gold Coast",
-    "description": "HeartSpan is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring.",
+    "name": "HeartSpan | Paediatric cardiologist and Holter monitoring, Gold Coast",
+    "description": "HeartSpan is a Gold Coast paediatric cardiology service for babies, children and teenagers, with Holter and event monitoring for all ages.",
     "inLanguage": "en-AU",
     "isPartOf": {
       "@id": `${SITE.url}/#clinic`
@@ -47,31 +42,19 @@ const schema = [
 ---
 
 <BaseLayout
-  title={"HeartSpan | Cardiology for children and adults, Gold Coast"}
-  description={"HeartSpan is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring."}
+  title={"HeartSpan | Paediatric cardiologist and Holter monitoring, Gold Coast"}
+  description={"HeartSpan is a Gold Coast paediatric cardiology service for babies, children and teenagers, with Holter and event monitoring for all ages."}
   bodyClass="home"
   schema={schema}
 >
-<section class="hero"><h1>Cardiology for every age, from childhood to adulthood</h1><p class="lede">HeartSpan is a cardiology service for children, teenagers and adults on the Gold Coast. Specialist consultations and heart tests, with one team that can follow a heart condition from childhood into adult life.</p><p class="cta"><a class="btn" href="/services">Our services</a><a class="btn ghost" href="/referrers">Refer a patient</a></p></section>
+<section class="hero"><h1>Heart care for children and teenagers</h1><p class="lede">HeartSpan is a paediatric cardiology service in Southport on the Gold Coast, with Holter and event monitoring for all ages.</p><p class="cta"><a class="btn" href="/services">Our services</a><a class="btn ghost" href="/referrers">Refer a patient</a></p></section>
 
 <section class="band">
   <h2>Who we see</h2>
   <div class="grid3">
     <div class="card"><h3>Children and teenagers</h3><p>Heart murmurs, palpitations, fainting, chest pain with exercise, and family history of inherited heart conditions. Parents stay with their child throughout.</p><p><a href="/paediatric-cardiology">Paediatric cardiology</a></p></div>
-    <div class="card"><h3>Adults</h3><p>Chest pain, breathlessness, irregular heartbeat, high blood pressure, heart failure, valve disease, and checks before surgery.</p><p><a href="/cardiology-consultations">Cardiology consultations</a></p></div>
-    <div class="card"><h3>People born with a heart condition</h3><p>Congenital heart disease needs follow-up for life. We plan the move from children's care to adult care, so nothing is lost on the way.</p><p><a href="/adult-congenital-heart-disease">Adult congenital heart disease</a></p></div>
+    <div class="card"><h3>Heart rhythm monitoring, all ages</h3><p>Holter and event monitors for children and adults with palpitations, dizziness or fainting, reported by a cardiologist.</p><p><a href="/holter-monitoring">Holter and event monitoring</a></p></div>
   </div>
-</section>
-
-<section class="band alt">
-  <h2>Services</h2>
-  <div class="grid3"><a class="card link" href="/cardiology-consultations"><h3>Cardiology consultations</h3><p>Assessment, diagnosis and an ongoing plan, with a letter to your doctor after every visit.</p><span class="more">Learn more</span></a><a class="card link" href="/echocardiography"><h3>Echocardiography</h3><p>Ultrasound images of the heart's structure, valves and pumping function, for children and adults.</p><span class="more">Learn more</span></a><a class="card link" href="/holter-monitoring"><h3>Holter and event monitoring</h3><p>Portable heart rhythm monitors to capture symptoms that come and go, for children and adults.</p><span class="more">Learn more</span></a><a class="card link" href="/paediatric-cardiology"><h3>Paediatric cardiology</h3><p>Heart assessment for babies, children and teenagers, with parents part of every step.</p><span class="more">Learn more</span></a><a class="card link" href="/adult-congenital-heart-disease"><h3>Adult congenital heart disease</h3><p>Lifelong care for people born with a heart condition, including the move from children's to adult care.</p><span class="more">Learn more</span></a></div>
-</section>
-
-<section class="band">
-  <h2>Why one service for every age</h2>
-  <p>Most heart services are built for either children or adults. A child with a heart condition is usually seen by a paediatric cardiologist, then referred on to an adult service in their late teens, often to new doctors, new records and a new hospital.</p>
-  <p>HeartSpan brings paediatric and adult cardiology together. A family can bring a child and a grandparent to the same practice, and a teenager with a congenital heart condition can move into adult care with records and history kept together.</p>
 </section>
 
 <section class="band alt">

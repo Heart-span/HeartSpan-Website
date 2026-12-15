@@ -14,7 +14,8 @@ each artboard's source is kept in `holter-source/` so the PDFs can be rebuilt wi
 | HS-HOL-03 | Activity and symptom diary (2 pp) | `heartspan-holter-diary.pdf` | `Diary-1`, `Diary-2` |
 | HS-HOL-04 | Your monitoring details (clinic completes) | `heartspan-holter-monitoring-details.pdf` | `Details` |
 | HS-HOL-05 | Consent for Holter monitoring | `heartspan-holter-consent.pdf` | `Consent` |
-| HS-HOL-06 | Holter fitting and return checklist (staff) | `heartspan-holter-staff-checklist.pdf` | `Staff` |
+
+The staff fitting and return checklist (HS-HOL-06) is staff-only, so it isn't published on the site or kept in this public repository; get it from the canvas.
 
 All sheets are **Draft v0.1 (Dec 2026)**. The consent form must be reviewed against HeartSpan's
 consent policy and by the medical indemnity insurer before clinical use. Bump the version in each

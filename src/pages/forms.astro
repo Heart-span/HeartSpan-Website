@@ -38,12 +38,6 @@ const clinicForms = [
     file: '/downloads/heartspan-holter-monitoring-details.pdf',
     meta: 'PDF, 1 page, 144 KB',
   },
-  {
-    title: 'Holter fitting and return checklist',
-    desc: 'For clinical staff: fitting, patient education, return and reporting.',
-    file: '/downloads/heartspan-holter-staff-checklist.pdf',
-    meta: 'PDF, 1 page, 128 KB',
-  },
 ];
 
 const schema = [
@@ -96,7 +90,7 @@ const schema = [
   <p>We'll give you printed copies at your fitting, so you don't need to bring your own. Read about <a href="/holter-monitoring">Holter and event monitoring</a>.</p>
 </section>
 <section class="band alt">
-  <h2>For clinic use</h2>
+  <h2>Completed at your fitting</h2>
   <div class="grid3">
     {clinicForms.map((f) => (
       <a class="card link" href={f.file} download>

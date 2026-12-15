@@ -7,8 +7,6 @@ const logoSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}brand/heartspan
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 // Service pages sit at the top level, so highlight "Services" for them too.
 const SERVICE_PAGES = [
-  '/cardiology-consultations',
-  '/echocardiography',
   '/holter-monitoring',
 ];
 const isActive = (href: string) =>
