@@ -31,7 +31,7 @@ export const SITE: SiteConfig = {
   name: 'HeartSpan',
   url: 'https://heartspan.com.au',
   description:
-    'HeartSpan is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring.',
+    'HeartSpan is a Gold Coast paediatric cardiology service for babies, children and teenagers, with Holter and event monitoring for all ages.',
   locale: 'en-AU',
   areaServed: 'Gold Coast, QLD',
 
@@ -86,10 +86,8 @@ export const NAV = [
 ] as const;
 
 export const SERVICES = [
-  { label: 'Cardiology consultations', href: '/cardiology-consultations' },
-  { label: 'Echocardiography', href: '/echocardiography' },
-  { label: 'Holter and event monitoring', href: '/holter-monitoring' },
   { label: 'Paediatric cardiology', href: '/paediatric-cardiology' },
+  { label: 'Holter and event monitoring', href: '/holter-monitoring' },
 ] as const;
 
 export const INFO_LINKS = [
