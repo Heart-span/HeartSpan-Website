@@ -5,9 +5,11 @@ export type TeamMember = CollectionEntry<'team'>;
 /** Headings for each group, in the order they appear on the About page. */
 export const TEAM_GROUPS = [
   { key: 'cardiologists', heading: 'Cardiologists' },
+  { key: 'specialists', heading: 'Other specialists' },
   { key: 'cardiac-scientists', heading: 'Cardiac scientists' },
   { key: 'sonographers', heading: 'Cardiac sonographers' },
   { key: 'nurses', heading: 'Nursing' },
+  { key: 'medical', heading: 'Medical team' },
   { key: 'admin', heading: 'Practice team' },
 ] as const;
 

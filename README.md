@@ -41,7 +41,7 @@ Call us on <Detail field="phone" /> to book.
 
 ### Team profiles
 
-Profiles show on the About page under "Our team" (grouped into cardiologists, cardiac scientists, sonographers, nursing and practice team), and each person gets their own page at `/team/<name>`. Until anyone is added, the About page shows a "coming soon" line.
+Profiles show on the About page under "Our team" (grouped into cardiologists, other specialists, cardiac scientists, sonographers, nursing, medical team and practice team), and each person gets their own page at `/team/<name>`. Until anyone is added, the About page shows a "coming soon" line.
 
 To add someone:
 

@@ -5,7 +5,7 @@
 
 name: Dr Jane Smith
 role: Paediatric and adult cardiologist
-# cardiologists | cardiac-scientists | sonographers | nurses | admin
+# cardiologists | specialists | cardiac-scientists | sonographers | nurses | medical | admin
 group: cardiologists
 qualifications: MBBS, FRACP
 # Optional. Shown with a link to the public register.

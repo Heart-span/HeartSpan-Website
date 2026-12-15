@@ -16,7 +16,7 @@ const team = defineCollection({
       /** Job title, e.g. "Paediatric and adult cardiologist" */
       role: z.string(),
       /** Which heading the person appears under on the About page */
-      group: z.enum(['cardiologists', 'cardiac-scientists', 'sonographers', 'nurses', 'admin']),
+      group: z.enum(['cardiologists', 'specialists', 'cardiac-scientists', 'sonographers', 'nurses', 'medical', 'admin']),
       /** Post-nominals, e.g. "MBBS, FRACP" */
       qualifications: z.string().optional(),
       /** Ahpra registration number, if you want it shown (links to the public register) */
