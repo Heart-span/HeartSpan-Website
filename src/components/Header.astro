@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import { NAV, SITE } from '@/config/site';
-import logo from '@/assets/brand/heartspan-logo.png';
+
+// Vector logo from public/brand/ (masters live in docs/branding/logo/).
+const logoSrc = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}brand/heartspan-logo.svg`;
 
 const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 // Service pages sit at the top level, so highlight "Services" for them too.
@@ -17,11 +18,11 @@ const isActive = (href: string) =>
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="/">
-      <Image
-        src={logo}
+      <img
+        src={logoSrc}
         alt={`${SITE.name} home`}
-        height={48}
-        densities={[1, 2, 3]}
+        width="166"
+        height="48"
         loading="eager"
         fetchpriority="high"
       />
