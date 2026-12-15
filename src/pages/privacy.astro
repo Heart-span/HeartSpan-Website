@@ -14,13 +14,13 @@ const schema = [
     "@type": "MedicalWebPage",
     "@id": `${SITE.url}/privacy#page`,
     "url": `${SITE.url}/privacy`,
-    "name": "Privacy | Heart SPAN",
+    "name": "Privacy policy | Heart SPAN",
     "description": "How Heart SPAN collects, uses, stores and protects your personal and health information.",
     "inLanguage": "en-AU",
     "isPartOf": {
       "@id": `${SITE.url}/#clinic`
     },
-    "lastReviewed": "2026-12-02"
+    "lastReviewed": "2026-12-15"
   },
   {
     "@type": "BreadcrumbList",
@@ -34,7 +34,7 @@ const schema = [
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Privacy",
+        "name": "Privacy policy",
         "item": `${SITE.url}/privacy`
       }
     ]
@@ -43,24 +43,107 @@ const schema = [
 ---
 
 <BaseLayout
-  title={"Privacy | Heart SPAN"}
+  title={"Privacy policy | Heart SPAN"}
   description={"How Heart SPAN collects, uses, stores and protects your personal and health information."}
   schema={schema}
 >
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Privacy</nav>
-<section class="hero"><h1>Privacy</h1><p class="lede">We collect and handle your personal and health information in line with the Privacy Act 1988 (Cth) and the Australian Privacy Principles.</p></section>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Privacy policy</nav>
+<section class="hero"><h1>Privacy policy</h1><p class="lede">How Heart SPAN collects, uses, stores and shares your personal and health information, and how you can see it, correct it or make a complaint.</p></section>
 
 <section class="band">
-  <h2>What we collect</h2>
-  <p>Your contact details, Medicare and health fund details, referral information, medical history, and the results of consultations and tests performed here.</p>
-  <h2>How we use it</h2>
-  <p>To provide your care, communicate with your referring doctor and GP, process Medicare and health fund claims, and meet our legal obligations. We don't sell your information.</p>
-  <h2>Who we share it with</h2>
-  <p>Your referring doctor, your GP, other practitioners involved in your care, Medicare and your health fund, and others only with your consent or where the law requires it.</p>
-  <h2>Access and correction</h2>
-  <p>You can ask to see or correct the information we hold about you. Contact us on <Detail field="phone" /> or <Detail field="email" />.</p>
-  <h2>This website</h2>
-  <p>This website doesn't use cookies to track you or collect personal information.</p>
-  <p class="small">A full privacy policy will be published before the service opens.</p>
+  <p>Heart SPAN (ABN <Detail field="abn" />) is a cardiology service for children and adults. We handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles. Information collected while providing you with a health service is health information, which the law treats as sensitive, and we handle it with particular care.</p>
+  <p class="small">Effective <mark class="tbc">[date of publication]</mark>. Last reviewed 15 December 2026.</p>
+
+  <h2>On this page</h2>
+  <ul class="cols">
+    <li><a href="#what-we-collect">What we collect</a></li>
+    <li><a href="#how-we-collect">How we collect it</a></li>
+    <li><a href="#why">Why we collect, use and share it</a></li>
+    <li><a href="#sharing">Who we share it with</a></li>
+    <li><a href="#heart-monitoring">Heart monitoring recordings</a></li>
+    <li><a href="#automated">Computer-assisted analysis</a></li>
+    <li><a href="#storage">How we store and protect it</a></li>
+    <li><a href="#overseas">Overseas disclosure</a></li>
+    <li><a href="#retention">How long we keep records</a></li>
+    <li><a href="#children">Children and young people</a></li>
+    <li><a href="#access">Seeing and correcting your information</a></li>
+    <li><a href="#complaints">Questions and complaints</a></li>
+    <li><a href="#website">This website</a></li>
+    <li><a href="#changes">Changes to this policy</a></li>
+  </ul>
+
+  <h2 id="what-we-collect">What we collect</h2>
+  <ul>
+    <li>Your name, date of birth, sex, address, phone number and email</li>
+    <li>Medicare, Department of Veterans' Affairs and private health insurance details</li>
+    <li>Details of your referring doctor and GP, and your referral</li>
+    <li>Your medical history, current medicines, allergies and symptoms</li>
+    <li>Results of your consultations and tests, including ECGs, echocardiogram images, Holter and event monitor recordings, symptom diaries, and the reports written about them</li>
+    <li>For children: the name and contact details of a parent or guardian</li>
+    <li>Billing and payment records</li>
+  </ul>
+  <p>We only collect what we need to provide your care and run the service.</p>
+
+  <h2 id="how-we-collect">How we collect it</h2>
+  <p>Mostly from you, or from a parent or guardian, when you book, fill in forms or attend an appointment. We also receive information from your referring doctor and, with your consent or as the law allows, from other health professionals involved in your care. Heart monitors record your heart's electrical activity while you wear them.</p>
+  <p>You can ask to deal with us without giving your name, but because we provide clinical care, bill Medicare and report to your doctor, this usually isn't practical.</p>
+
+  <h2 id="why">Why we collect, use and share it</h2>
+  <ul>
+    <li>To assess, diagnose and treat you, and to write and send reports to your doctors</li>
+    <li>To book appointments, send reminders and contact you about your care</li>
+    <li>To process Medicare, DVA and health fund claims, and accounts</li>
+    <li>For quality assurance, clinical audit, accreditation, training and handling complaints</li>
+    <li>To meet our legal obligations</li>
+  </ul>
+  <p>We don't sell your information, and we don't use it for marketing. We'll only use it for another purpose if you agree, or if the law allows or requires it.</p>
+
+  <h2 id="sharing">Who we share it with</h2>
+  <ul>
+    <li>Your referring doctor, your GP if different, and other practitioners involved in your care</li>
+    <li>Medicare, DVA and your private health fund, for claims</li>
+    <li>Service providers who help us run the practice, such as our practice software, heart monitoring software and IT support providers. They may only use your information to provide their service to us.</li>
+    <li>Others where the law requires or allows it, for example a court order, mandatory reporting, or to lessen a serious threat to someone's life, health or safety</li>
+    <li>Anyone else, only with your consent</li>
+  </ul>
+
+  <h2 id="heart-monitoring">Heart monitoring recordings</h2>
+  <p>Holter and event monitor recordings are downloaded from the monitor and analysed using MicroPort SyneScope software. Our cardiac scientists analyse each recording, and a cardiologist reviews it and writes the report, which we send to your referring doctor. If a recording shows something that needs urgent attention, we'll contact your doctor, and you if needed.</p>
+  <p>Heart monitors are not an emergency service. If you have chest pain, collapse or severe symptoms, call Triple Zero (000).</p>
+
+  <h2 id="automated">Computer-assisted analysis</h2>
+  <p>The monitoring software automatically detects and labels heartbeats and rhythm changes in your recording, using the recording itself and details such as your age, sex and the symptoms you note in your diary. This helps our scientists find important events in long recordings.</p>
+  <p>No decision about your care is made by a computer alone. A cardiac scientist checks the software's findings, and a cardiologist makes the final interpretation and writes your report.</p>
+
+  <h2 id="storage">How we store and protect it</h2>
+  <p>We keep records electronically in our practice management system and our heart monitoring software, and keep any paper records securely. <mark class="tbc">[Confirm where records are hosted: the practice software's name, and whether SyneScope is installed on our own systems or is the web-based SyneScope Easy Cloud, and where that is hosted]</mark></p>
+  <p>We protect information with measures such as individual logins and access limited to staff who need it, encryption, secure backups, confidentiality obligations for staff and contractors, and secure destruction when records are no longer needed. If a data breach is likely to cause serious harm, we'll notify you and the Office of the Australian Information Commissioner as required by the Notifiable Data Breaches scheme.</p>
+
+  <h2 id="overseas">Overseas disclosure</h2>
+  <p><mark class="tbc">[Confirm one of: "We store your records in Australia and don't send them overseas", or, if a software provider stores or can access data from overseas (for example for support), name the countries]</mark></p>
+
+  <h2 id="retention">How long we keep records</h2>
+  <p>For adults, we keep health records for at least 7 years after your last appointment. For children, we keep them until they turn 25. After that, records are securely destroyed or de-identified.</p>
+
+  <h2 id="children">Children and young people</h2>
+  <p>For children, we usually deal with a parent or guardian, who can access their child's information. As young people mature, they may be able to make their own decisions about their health information, and we'll consider their wishes and their best interests when deciding who can access it.</p>
+
+  <h2 id="access">Seeing and correcting your information</h2>
+  <p>You can ask to see the information we hold about you, or to have it corrected if it's inaccurate, out of date or incomplete. Contact our privacy officer (below). We'll respond within 30 days. Asking is free; if there's a cost to provide copies, we'll tell you first and keep it reasonable. In rare cases the law allows us to refuse access, and if so we'll explain why in writing.</p>
+
+  <h2 id="complaints">Questions and complaints</h2>
+  <p>Contact our privacy officer:</p>
+  <dl class="facts">
+    <dt>Phone</dt><dd><Detail field="phone" /></dd>
+    <dt>Email</dt><dd><Detail field="email" /></dd>
+    <dt>Post</dt><dd>Privacy Officer, Heart SPAN, <Detail field="street" />, <Detail field="suburb" /> {SITE.contact.state} <Detail field="postcode" /></dd>
+  </dl>
+  <p style="margin-top:1em">We'll acknowledge your complaint and aim to resolve it within 30 days. If you're not satisfied with our response, you can contact the Office of the Australian Information Commissioner (OAIC) at <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a> or on 1300 363 992. For concerns about the health care you received, you can also contact the <a href="https://www.oho.qld.gov.au" rel="noopener">Office of the Health Ombudsman (Queensland)</a>.</p>
+
+  <h2 id="website">This website</h2>
+  <p>This website doesn't use cookies, analytics or advertising trackers, and it doesn't collect personal information through forms. Like any website, our hosting provider may keep standard technical logs, such as IP addresses and pages requested, for security and to keep the site running. Please don't send health information to us by email unless we've agreed it's appropriate; doctors should send referrals by secure messaging.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>We may update this policy from time to time. The current version is always on this page, and you can ask us for a printed copy.</p>
 </section>
 </BaseLayout>
