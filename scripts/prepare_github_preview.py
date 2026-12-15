@@ -8,10 +8,6 @@ from urllib.parse import urljoin, urlsplit, unquote
 ROOT = Path("dist-preview")
 BASE = "/HeartSpan-Website"
 ORIGIN = "https://heart-span.github.io"
-BANNER = ('<aside role="note" style="background:#fff3cd;color:#513c00;'
-          'padding:10px 16px;text-align:center;font-size:14px">'
-          'Development preview only — not a live clinical service. '
-          'Contact and referral details are not operational.</aside>')
 ATTR = re.compile(r'''(?<![\w-])(href|src|poster|action|srcset)=(["'])(.*?)\2''', re.I)
 META = re.compile(r'<meta\b[^>]*>', re.I)
 LINK = re.compile(r'<link\b[^>]*>', re.I)
@@ -123,9 +119,6 @@ def main():
         html, count = re.subn(r"<head\b[^>]*>", lambda m: m[0] + '<meta name="robots" content="noindex,nofollow">', html, count=1, flags=re.I)
         if count != 1:
             raise SystemExit(f"No head in {page}")
-        html, count = re.subn(r"<body\b[^>]*>", lambda m: m[0] + BANNER, html, count=1, flags=re.I)
-        if count != 1:
-            raise SystemExit(f"No body in {page}")
         html = ATTR.sub(replace_attr, html)
         page.write_text(html, encoding="utf-8")
     errors = []
