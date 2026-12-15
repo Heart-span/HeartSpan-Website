@@ -9,8 +9,8 @@ The workflow `.github/workflows/github-preview.yml` checks the review build on P
 deploys only from main (or a manual main run). It uses a separate Astro config
 (`astro.preview.config.ts`) and `dist-preview/`. The normal production build
 (`npm run build`, `dist/`) is unchanged. The preview preparation script rewrites
-root-relative navigation and assets, adds a conspicuous development banner and
-noindex,nofollow on every HTML page, removes preview sitemap/canonical/structured
+root-relative navigation and assets, adds noindex,nofollow on every HTML page
+(the development banner was removed at the owner's request on 15 Dec 2026), removes preview sitemap/canonical/structured
 data, and fails on missing local targets or insecure HTTP links. Do not add a
 custom domain to GitHub Pages. Noindex is not access control: this is a public
 review site. Never include patient data, secrets or confidential business details.
