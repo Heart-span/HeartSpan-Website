@@ -31,6 +31,15 @@ const patientForms = [
   },
 ];
 
+const doctorForms = [
+  {
+    title: 'Referral and request form',
+    desc: 'For referring doctors: request a paediatric consultation or a Holter or event monitor. Type into it or print it.',
+    file: '/downloads/heartspan-referral-form.pdf',
+    meta: 'PDF, fillable, 1 page, 315 KB',
+  },
+];
+
 const clinicForms = [
   {
     title: 'Your monitoring details',
@@ -52,7 +61,7 @@ const schema = [
     "@id": `${SITE.url}/forms#page`,
     "url": `${SITE.url}/forms`,
     "name": "Forms and patient information | HeartSpan, Gold Coast",
-    "description": "Download HeartSpan's Holter monitor information sheets, symptom diary and consent form.",
+    "description": "Download HeartSpan's referral form, Holter monitor information sheets, symptom diary and consent form.",
     "inLanguage": "en-AU",
     "isPartOf": {
       "@id": `${SITE.url}/#clinic`
@@ -71,7 +80,7 @@ const schema = [
 ---
 <BaseLayout
   title={"Forms and patient information | HeartSpan, Gold Coast"}
-  description={"Download HeartSpan's Holter monitor information sheets, symptom diary and consent form."}
+  description={"Download HeartSpan's referral form, Holter monitor information sheets, symptom diary and consent form."}
   schema={schema}
 >
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/patients">Patients</a> / Forms</nav>
@@ -90,6 +99,19 @@ const schema = [
   <p>We'll give you printed copies at your fitting, so you don't need to bring your own. Read about <a href="/holter-monitoring">Holter and event monitoring</a>.</p>
 </section>
 <section class="band alt">
+  <h2>For referring doctors</h2>
+  <div class="grid3">
+    {doctorForms.map((f) => (
+      <a class="card link" href={f.file} download>
+        <strong>{f.title}</strong>
+        <p>{f.desc}</p>
+        <span class="more">Download ({f.meta})</span>
+      </a>
+    ))}
+  </div>
+  <p>See <a href="/referrers">how to refer</a>.</p>
+</section>
+<section class="band">
   <h2>Completed at your fitting</h2>
   <div class="grid3">
     {clinicForms.map((f) => (
