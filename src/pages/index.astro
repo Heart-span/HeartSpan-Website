@@ -9,7 +9,7 @@ const schema = [
     "@id": `${SITE.url}/#clinic`,
     "name": "Heart SPAN",
     "url": `${SITE.url}/`,
-    "description": "Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: consultations, echocardiography, stress tests, Holter monitoring and pacemaker checks.",
+    "description": "Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring.",
     "medicalSpecialty": [
       "Cardiovascular",
       "Pediatric"
@@ -26,18 +26,8 @@ const schema = [
       },
       {
         "@type": "MedicalTest",
-        "name": "Stress testing",
-        "url": `${SITE.url}/stress-testing`
-      },
-      {
-        "@type": "MedicalTest",
-        "name": "Heart rhythm and blood pressure monitoring",
+        "name": "Holter and event monitoring",
         "url": `${SITE.url}/holter-monitoring`
-      },
-      {
-        "@type": "MedicalTherapy",
-        "name": "Pacemaker and defibrillator clinic",
-        "url": `${SITE.url}/pacemaker-clinic`
       }
     ]
   },
@@ -46,7 +36,7 @@ const schema = [
     "@id": `${SITE.url}/#page`,
     "url": `${SITE.url}/`,
     "name": "Heart SPAN | Cardiology for children and adults, Gold Coast",
-    "description": "Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: consultations, echocardiography, stress tests, Holter monitoring and pacemaker checks.",
+    "description": "Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring.",
     "inLanguage": "en-AU",
     "isPartOf": {
       "@id": `${SITE.url}/#clinic`
@@ -58,11 +48,11 @@ const schema = [
 
 <BaseLayout
   title={"Heart SPAN | Cardiology for children and adults, Gold Coast"}
-  description={"Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: consultations, echocardiography, stress tests, Holter monitoring and pacemaker checks."}
+  description={"Heart SPAN is a Gold Coast cardiology service for children, teenagers and adults: cardiologist consultations, echocardiography, and Holter and event monitoring."}
   bodyClass="home"
   schema={schema}
 >
-<section class="hero"><h1>Cardiology for every age, from childhood to adulthood</h1><p class="lede">Heart SPAN is a cardiology service for children, teenagers and adults on the Gold Coast. Specialist consultations, heart tests and device checks, with one team that can follow a heart condition from childhood into adult life.</p><p class="cta"><a class="btn" href="/services">Our services</a><a class="btn ghost" href="/referrers">Refer a patient</a></p></section>
+<section class="hero"><h1>Cardiology for every age, from childhood to adulthood</h1><p class="lede">Heart SPAN is a cardiology service for children, teenagers and adults on the Gold Coast. Specialist consultations and heart tests, with one team that can follow a heart condition from childhood into adult life.</p><p class="cta"><a class="btn" href="/services">Our services</a><a class="btn ghost" href="/referrers">Refer a patient</a></p></section>
 
 <section class="band">
   <h2>Who we see</h2>
@@ -75,7 +65,7 @@ const schema = [
 
 <section class="band alt">
   <h2>Services</h2>
-  <div class="grid3"><a class="card link" href="/cardiology-consultations"><h3>Cardiology consultations</h3><p>Assessment, diagnosis and an ongoing plan, with a letter to your doctor after every visit.</p><span class="more">Learn more</span></a><a class="card link" href="/echocardiography"><h3>Echocardiography</h3><p>Ultrasound images of the heart's structure, valves and pumping function, for children and adults.</p><span class="more">Learn more</span></a><a class="card link" href="/stress-testing"><h3>Stress testing</h3><p>Exercise ECG and stress echocardiography to see how the heart responds to effort.</p><span class="more">Learn more</span></a><a class="card link" href="/holter-monitoring"><h3>Heart rhythm and blood pressure monitoring</h3><p>Holter, extended and event monitors, and 24-hour ambulatory blood pressure.</p><span class="more">Learn more</span></a><a class="card link" href="/pacemaker-clinic"><h3>Pacemaker and defibrillator clinic</h3><p>Device checks, remote monitoring, and device management around MRI and surgery.</p><span class="more">Learn more</span></a><a class="card link" href="/paediatric-cardiology"><h3>Paediatric cardiology</h3><p>Heart assessment for babies, children and teenagers, with parents part of every step.</p><span class="more">Learn more</span></a><a class="card link" href="/adult-congenital-heart-disease"><h3>Adult congenital heart disease</h3><p>Lifelong care for people born with a heart condition, including the move from children's to adult care.</p><span class="more">Learn more</span></a></div>
+  <div class="grid3"><a class="card link" href="/cardiology-consultations"><h3>Cardiology consultations</h3><p>Assessment, diagnosis and an ongoing plan, with a letter to your doctor after every visit.</p><span class="more">Learn more</span></a><a class="card link" href="/echocardiography"><h3>Echocardiography</h3><p>Ultrasound images of the heart's structure, valves and pumping function, for children and adults.</p><span class="more">Learn more</span></a><a class="card link" href="/holter-monitoring"><h3>Holter and event monitoring</h3><p>Portable heart rhythm monitors to capture symptoms that come and go, for children and adults.</p><span class="more">Learn more</span></a><a class="card link" href="/paediatric-cardiology"><h3>Paediatric cardiology</h3><p>Heart assessment for babies, children and teenagers, with parents part of every step.</p><span class="more">Learn more</span></a><a class="card link" href="/adult-congenital-heart-disease"><h3>Adult congenital heart disease</h3><p>Lifelong care for people born with a heart condition, including the move from children's to adult care.</p><span class="more">Learn more</span></a></div>
 </section>
 
 <section class="band">
