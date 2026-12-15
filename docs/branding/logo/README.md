@@ -1,4 +1,4 @@
-# Heart SPAN logo: masters and exports
+# HeartSpan logo: masters and exports
 
 The interlocking-heart hand mark with the "HeartSpan" wordmark, chosen as the website logo in December 2026.
 

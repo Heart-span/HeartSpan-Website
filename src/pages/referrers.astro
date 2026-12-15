@@ -1,21 +1,21 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Detail from '@/components/Detail.astro';
-import { SITE } from '@/config/site';
+import { SITE, showDetail } from '@/config/site';
 
 const schema = [
   {
     "@type": "MedicalClinic",
     "@id": `${SITE.url}/#clinic`,
-    "name": "Heart SPAN",
+    "name": "HeartSpan",
     "url": `${SITE.url}/`
   },
   {
     "@type": "MedicalWebPage",
     "@id": `${SITE.url}/referrers#page`,
     "url": `${SITE.url}/referrers`,
-    "name": "Refer to Heart SPAN | Cardiology referrals, Gold Coast",
-    "description": "How to refer children and adults to Heart SPAN for cardiology consultation, echocardiography, or Holter and event monitoring on the Gold Coast.",
+    "name": "Refer to HeartSpan | Cardiology referrals, Gold Coast",
+    "description": "How to refer children and adults to HeartSpan for cardiology consultation, echocardiography, or Holter and event monitoring on the Gold Coast.",
     "inLanguage": "en-AU",
     "isPartOf": {
       "@id": `${SITE.url}/#clinic`
@@ -43,8 +43,8 @@ const schema = [
 ---
 
 <BaseLayout
-  title={"Refer to Heart SPAN | Cardiology referrals, Gold Coast"}
-  description={"How to refer children and adults to Heart SPAN for cardiology consultation, echocardiography, or Holter and event monitoring on the Gold Coast."}
+  title={"Refer to HeartSpan | Cardiology referrals, Gold Coast"}
+  description={"How to refer children and adults to HeartSpan for cardiology consultation, echocardiography, or Holter and event monitoring on the Gold Coast."}
   schema={schema}
 >
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / For referring doctors</nav>
@@ -53,12 +53,12 @@ const schema = [
 <section class="band">
   <h2>How to refer</h2>
   <dl class="facts">
-    <dt>Secure messaging</dt><dd><Detail field="secureMessaging" /></dd>
+    {showDetail('secureMessaging') && <><dt>Secure messaging</dt><dd><Detail field="secureMessaging" /></dd></>}
     <dt>Fax</dt><dd><Detail field="fax" /></dd>
     <dt>Email</dt><dd><Detail field="email" /></dd>
     <dt>Phone</dt><dd><Detail field="phone" /></dd>
   </dl>
-  <p>Address referrals to Heart SPAN, or to a named cardiologist.</p>
+  <p>Address referrals to HeartSpan, or to a named cardiologist.</p>
   <h2>What to include</h2>
   <ul>
     <li>Reason for referral and the question you'd like answered</li>

@@ -1,6 +1,6 @@
-# Heart SPAN website
+# HeartSpan website
 
-Static website for Heart SPAN, a Gold Coast cardiology service for children, teenagers and adults. Built with [Astro](https://astro.build); the output is plain HTML/CSS and can be hosted anywhere.
+Static website for HeartSpan, a Gold Coast cardiology service for children, teenagers and adults. Built with [Astro](https://astro.build); the output is plain HTML/CSS and can be hosted anywhere.
 
 ## Quick start
 

@@ -3,18 +3,19 @@
  * Renders one contact detail from src/config/site.ts, or a highlighted
  * placeholder like "[Phone]" if it hasn't been filled in yet.
  */
-import { SITE, PLACEHOLDERS, type DetailField } from '@/config/site';
+import { PLACEHOLDERS, OPTIONAL_DETAILS, detailValue, type DetailField } from '@/config/site';
 
 interface Props {
   field: DetailField;
 }
 
 const { field } = Astro.props;
-const value = field === 'abn' ? SITE.abn : SITE.contact[field];
+const value = detailValue(field);
+const hidden = !value && OPTIONAL_DETAILS.includes(field);
 ---
 
 {
-  value ? (
+  hidden ? null : value ? (
     field === 'phone' ? (
       <a href={`tel:${value.replace(/[^\d+]/g, '')}`}>{value}</a>
     ) : field === 'email' ? (
