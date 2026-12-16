@@ -1,6 +1,6 @@
 # HeartSpan — brand direction and logo concepts
 
-> **Update, December 2026:** Concept B (interlocking heart) has been chosen as the website logo. The vector masters, PNG exports and the site's favicon and social images are in [`logo/`](logo/README.md). The concept notes below are kept as history.
+> **Update, December 2026:** The aperture heart is now the website logo. Its vector masters, PNG exports and the site's favicon and social images are in [`logo/`](logo/README.md). The interlocking-heart hand logo used briefly before it is archived in [`archive/hand-logo/`](archive/hand-logo/README.md). The concept notes below are kept as history.
 
 **Status: exploratory design references, not approved artwork.** These concepts were generated in November 2026 and retained to inform the whole site's visual language. The website remains a service for children, teenagers and adults; do not change the practice name, service scope or subtitle based on the artwork alone.
 
@@ -35,7 +35,7 @@ The `.webp` files are compressed previews; the `-full.png` files are the origina
 
 - `src/styles/global.css`: existing brand tokens.
 - `src/components/Header.astro`: header logo (`public/brand/heartspan-logo.svg`).
-- `public/favicon.svg`, `public/favicon.ico`: favicon, rendered from `logo/svg/heartspan-icon.svg`.
+- `public/favicon.svg`, `public/favicon.ico`: favicon, rendered from `logo/svg/heartspan-icon.svg` (aperture heart).
 - `src/layouts/BaseLayout.astro`: shared shell.
 
 References belong under `docs/branding/`, outside Astro's published assets. Do not import these previews into the production site. The next design iteration may explore the colour system and page styling independently of the final mark; preserve content, accessibility, SEO and health-advertising safeguards.

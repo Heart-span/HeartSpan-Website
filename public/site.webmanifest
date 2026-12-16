@@ -1,6 +1,6 @@
 {
-  "name": "Heart SPAN",
-  "short_name": "Heart SPAN",
+  "name": "Heartspan",
+  "short_name": "Heartspan",
   "icons": [
     {
       "src": "icon-192.png",
@@ -19,7 +19,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#102B50",
+  "theme_color": "#B21435",
   "background_color": "#FFFFFF",
   "display": "browser"
 }

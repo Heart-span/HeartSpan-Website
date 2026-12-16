@@ -26,6 +26,6 @@ footer when a sheet is approved or changed.
 
 1. Update the artboards in `holter-source/` (or copy the latest from the canvas).
 2. Run `scripts/render_forms.py` (usage in its docstring). It uses the site's own font and the logo
-   masters in `docs/branding/logo/svg/`.
+   masters in `docs/branding/logo/svg/` (`heartspan-logo-horizontal.svg` and `heartspan-icon.svg`).
 3. Delete the `.html` and `.png` previews it writes, check the PDFs, and update file sizes in
    `src/pages/forms.astro`.
