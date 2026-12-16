@@ -3,7 +3,7 @@
 Usage (from the repo root, after npm ci and pip install playwright pypdf reportlab):
   python3 scripts/render_forms.py docs/forms/holter-source public/downloads \\
     node_modules/@fontsource-variable/plus-jakarta-sans/files \\
-    docs/branding/logo/svg/heartspan-logo.svg docs/branding/logo/svg/heartspan-icon.svg
+    docs/branding/logo/svg/heartspan-logo-horizontal.svg docs/branding/logo/svg/heartspan-icon.svg
 
 Also writes an .html and .png preview of each sheet beside the PDFs; delete those
 before committing. Prints each page's content bottom against its footer top so
