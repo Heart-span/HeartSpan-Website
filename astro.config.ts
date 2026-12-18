@@ -13,5 +13,7 @@ export default defineConfig({
     // /about.html → served as /about, which pairs with trailingSlash: 'never'
     format: 'file',
   },
-  integrations: [sitemap()],
+  // Controlled launch: publish only the homepage in the sitemap.
+  // Other pages remain accessible but carry a noindex meta tag.
+  integrations: [sitemap({ filter: (page) => new URL(page).pathname === '/' })],
 });
