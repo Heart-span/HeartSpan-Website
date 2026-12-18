@@ -9,9 +9,12 @@ interface Props {
   schema?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false, schema = [] } = Astro.props;
+const { title, description, noindex: explicitNoindex, schema = [] } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+// Controlled launch: only the homepage is eligible for search indexing.
+// Keep an explicit true override for pages that must always be excluded.
+const noindex = path !== '/' || explicitNoindex === true;
 const canonical = new URL(path, SITE.url).href;
 
 // Add whatever contact details have been filled in to the clinic node.
