@@ -12,5 +12,8 @@
     "not_found_handling": "404-page",
     // about.html is served at /about (matches trailingSlash: 'never')
     "html_handling": "drop-trailing-slash"
-  }
+  },
+  // Lets Cloudflare build preview versions of pull requests
+  // (`npx wrangler preview`). Empty means "use the settings above".
+  "previews": {}
 }
