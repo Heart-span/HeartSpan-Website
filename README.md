@@ -83,15 +83,10 @@ Copy on this site counts as advertising a regulated health service under the Hea
 
 ## Deployment
 
-The build output in `dist/` is fully static. For Cloudflare Pages (or Vercel or Netlify), connect this repo and use:
+The build output in `dist/` is fully static. It is served by Cloudflare Workers (static assets only, no adapter), connected to this repository:
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `NODE_VERSION=22`
-
-### Temporary review site
-
-The GitHub Pages workflow publishes a separate non-indexable review build at
-https://heart-span.github.io/HeartSpan-Website/ (once deployment succeeds).
-The production build remains unchanged. See [DEPLOYMENT.md](DEPLOYMENT.md) for
-the launch gate and mandatory removal of the temporary preview infrastructure.
+- Merging into `main` builds and deploys to https://heartspan.com.au. Changes to `main` must go through a pull request.
+- Each pull request gets a Cloudflare preview build, linked in a comment on the pull request.
+- Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+- `wrangler.jsonc` tells Cloudflare to serve `dist/` as-is, with `404.html` for unknown pages and clean URLs without `.html`. Keep this file: without it, Wrangler tries to auto-configure the project and adds an Astro adapter the site doesn't need, which breaks the build.
+- `www.heartspan.com.au` redirects to `heartspan.com.au` through a Cloudflare redirect rule. The `workers.dev` address is disabled.
