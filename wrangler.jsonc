@@ -1,0 +1,16 @@
+// Cloudflare Workers config for the HeartSpan website.
+// The site is fully static (Astro output in ./dist), so no adapter is needed:
+// Workers just serves the built files. Having this file here stops
+// `wrangler deploy` from auto-configuring the project and adding the
+// @astrojs/cloudflare adapter, which is what broke the first deploy.
+{
+  "name": "heartspan-website",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html with a real 404 status for unknown URLs
+    "not_found_handling": "404-page",
+    // about.html is served at /about (matches trailingSlash: 'never')
+    "html_handling": "drop-trailing-slash"
+  }
+}
