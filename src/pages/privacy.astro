@@ -7,15 +7,15 @@ const schema = [
   {
     "@type": "MedicalClinic",
     "@id": `${SITE.url}/#clinic`,
-    "name": "HeartSpan",
+    "name": "Heartspan",
     "url": `${SITE.url}/`
   },
   {
     "@type": "MedicalWebPage",
     "@id": `${SITE.url}/privacy#page`,
     "url": `${SITE.url}/privacy`,
-    "name": "Privacy policy | HeartSpan",
-    "description": "How HeartSpan collects, uses, stores and protects your personal and health information.",
+    "name": "Privacy policy | Heartspan",
+    "description": "How Heartspan collects, uses, stores and protects your personal and health information.",
     "inLanguage": "en-AU",
     "isPartOf": {
       "@id": `${SITE.url}/#clinic`
@@ -43,15 +43,15 @@ const schema = [
 ---
 
 <BaseLayout
-  title={"Privacy policy | HeartSpan"}
-  description={"How HeartSpan collects, uses, stores and protects your personal and health information."}
+  title={"Privacy policy | Heartspan"}
+  description={"How Heartspan collects, uses, stores and protects your personal and health information."}
   schema={schema}
 >
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Privacy policy</nav>
-<section class="hero"><h1>Privacy policy</h1><p class="lede">How HeartSpan collects, uses, stores and shares your personal and health information, and how you can see it, correct it or make a complaint.</p></section>
+<section class="hero"><h1>Privacy policy</h1><p class="lede">How Heartspan collects, uses, stores and shares your personal and health information, and how you can see it, correct it or make a complaint.</p></section>
 
 <section class="band">
-  <p>HeartSpan{showDetail('abn') && <> (ABN <Detail field="abn" />)</>} is a paediatric cardiology and heart rhythm monitoring service. We handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles. Information collected while providing you with a health service is health information, which the law treats as sensitive, and we handle it with particular care.</p>
+  <p>Heartspan{showDetail('abn') && <> (ABN <Detail field="abn" />)</>} is a paediatric cardiology and heart rhythm monitoring service. We handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles. Information collected while providing you with a health service is health information, which the law treats as sensitive, and we handle it with particular care.</p>
   <p class="small">Last updated 15 December 2026.</p>
 
   <h2>On this page</h2>
@@ -139,7 +139,7 @@ const schema = [
   <dl class="facts">
     <dt>Phone</dt><dd><Detail field="phone" /></dd>
     <dt>Email</dt><dd><Detail field="email" /></dd>
-    <dt>Post</dt><dd>Privacy Officer, HeartSpan, <Detail field="street" />, <Detail field="suburb" /> {SITE.contact.state} <Detail field="postcode" /></dd>
+    <dt>Post</dt><dd>Privacy Officer, Heartspan, <Detail field="street" />, <Detail field="suburb" /> {SITE.contact.state} <Detail field="postcode" /></dd>
   </dl>
   <p style="margin-top:1em">We'll acknowledge your complaint and aim to resolve it within 30 days. If you're not satisfied with our response, you can contact the Office of the Australian Information Commissioner (OAIC) at <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a> or on 1300 363 992. For concerns about the health care you received, you can also contact the <a href="https://www.oho.qld.gov.au" rel="noopener">Office of the Health Ombudsman (Queensland)</a>.</p>
 
