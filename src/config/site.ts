@@ -28,10 +28,10 @@ export interface SiteConfig {
 }
 
 export const SITE: SiteConfig = {
-  name: 'HeartSpan',
+  name: 'Heartspan',
   url: 'https://heartspan.com.au',
   description:
-    'HeartSpan is a Gold Coast paediatric cardiology service for babies, children and teenagers, with Holter and event monitoring for all ages.',
+    'Heartspan is a Gold Coast paediatric cardiology service for babies, children and teenagers, with Holter and event monitoring for all ages.',
   locale: 'en-AU',
   areaServed: 'Gold Coast, QLD',
 
