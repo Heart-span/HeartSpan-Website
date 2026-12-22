@@ -212,7 +212,7 @@ details.menu { display: none; }
   opacity: var(--hero-heart-opacity, 0.13);
   pointer-events: none;
 }
-.home .hero .cta { margin-top: 28px; }
+.home .hero .cta { margin-top: 48px; }
 
 /* ---------- Sections ---------- */
 .band { padding: clamp(32px, 4.5vw, 60px) 0; }
@@ -226,9 +226,11 @@ ul li::marker, ol li::marker { color: var(--accent); }
 ol.steps { padding-left: 1.3em; }
 ol.steps li { margin-bottom: 12px; padding-left: 4px; }
 ol.steps li::marker { font-weight: 700; }
+ol.steps + p.after-steps { margin-top: 40px; } /* extra breathing room above the two buttons */
 
 /* ---------- Cards ---------- */
 .grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.grid3.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px; } /* two cards share the full width */
 .card {
   background: var(--bg);
   border: 1px solid var(--line);
